@@ -1,4 +1,5 @@
-import base64,os
+import base64,os,glob
+for _f in glob.glob('a-*.pdf.b64'): open(_f[:-4],'wb').write(base64.b64decode(open(_f).read()))
 if os.path.exists('avatar.b64'): open('avatar.webp','wb').write(base64.b64decode(open('avatar.b64').read()))
 import json,re,html
 CH="https://www.youtube.com/@hamdial-masr"
@@ -34,7 +35,7 @@ def og_extra(path):
 def page(path,title,body,active,desc="مدونة قناة حمدي المصري: كورس تحليل البيانات من الصفر، Excel وSQL وPower BI."):
     PAGES.append(path)
     d=""
-    nav=[("index.html","الرئيسية","home"),("course.html","الكورس","course"),("resources.html","الملفات","res"),("about.html","عن القناة وتواصل","about")]
+    nav=[("index.html","الرئيسية","home"),("course.html","الكورس","course"),("articles.html","مقالات","art"),("resources.html","الملفات","res"),("about.html","عن القناة وتواصل","about")]
     links="".join(f'<a href="{d}{h}"{" class=on" if k==active else ""}>{t}</a>' for h,t,k in nav)
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)} | حمدي المصري</title><meta name="description" content="{E(desc[:155])}"><meta name="theme-color" content="#0a1d41"><link rel="icon" href="{FAV}">
@@ -90,6 +91,23 @@ ab=f'''<section><div class="wrap narrow"><img class="avatar sm" loading="lazy" d
 <h2 style="margin-top:36px">تواصل</h2><p class="lead">أسرع طريقة تسألني أو تقترح حلقة: اكتب تعليق تحت أي فيديو على القناة. وتقدر تتواصل معايا على LinkedIn.</p>
 <div class="links"><a href="{CH}"><b>قناة يوتيوب</b><span>youtube.com/@hamdial-masr</span></a><a href="{LI}"><b>LinkedIn</b><span>linkedin.com/in/hamdiaimasry</span></a></div></div></section>'''
 open("about.html","w").write(page("about.html","عن القناة وتواصل",ab,"about","عن حمدي المصري وقناة كورس تحليل البيانات، وطريقة التواصل."))
+
+# المقالات
+ART=json.load(open("articles.json",encoding="utf-8")) if os.path.exists("articles.json") else []
+AINOTE='<div class="note">المقال ده اتكتب بمساعدة الذكاء الاصطناعي. الأمثلة تجريبية، وجرّب الدوال بنفسك على بياناتك للتأكد.</div>'
+def render(b):
+    o=""
+    for k,x in b:
+        if k=="p": o+=f"<p>{bd(E(x))}</p>"
+        elif k=="h": o+=f"<h3>{E(x)}</h3>"
+        elif k=="code": o+=f'<pre dir="ltr"><code>{E(x)}</code></pre>'
+        elif k=="ul": o+="<ul>"+"".join(f"<li>{bd(E(i))}</li>" for i in x)+"</ul>"
+    return o
+for a in ART:
+    body=f'<section><div class="wrap narrow"><p class="crumb"><a href="articles.html">مقالات</a> / {fdate(a["date"])}</p><h2>{E(a["title"])}</h2>{AINOTE}<div class="art">{render(a["body"])}</div><p><a class="btn y" href="a-{a["slug"]}.pdf" download>حمّل المقال PDF</a> <a class="btn o2" href="{CH}">شوف الكورس على القناة</a></p></div></section>'
+    open(f"a-{a['slug']}.html","w").write(page(f"a-{a['slug']}.html",a["title"],body,"art",a["summary"]))
+cards="".join(f'<a class="ep" href="a-{a["slug"]}.html"><div class="row"><span class="n">مقال</span><span class="mut">{fdate(a["date"])}</span></div><h3>{E(a["title"])}</h3><span class="mut">{E(a["summary"])}</span></a>' for a in ART)
+open("articles.html","w").write(page("articles.html","مقالات",f'<section><div class="wrap"><h2>مقالات</h2><p class="lead">مقالات قصيرة عن أساسيات تحليل البيانات: Excel وSQL وPower BI.</p><div class="grid">{cards}</div>{AINOTE}</div></section>',"art","مقالات قصيرة عن أساسيات تحليل البيانات: Excel وSQL وPower BI."))
 
 nf=page("404.html","الصفحة مش موجودة",'<section><div class="wrap narrow"><h2>الصفحة دي مش موجودة</h2><p class="lead">يمكن اللينك قديم. ارجع للرئيسية أو شوف الكورس.</p><a class="btn y" href="/index.html">الرئيسية</a></div></section>',"home","الصفحة مش موجودة.").replace('href="index.html"','href="/index.html"').replace('href="course.html"','href="/course.html"').replace('href="resources.html"','href="/resources.html"').replace('href="about.html"','href="/about.html"').replace('src="avatar','src="/avatar')
 open("404.html","w").write(nf)
