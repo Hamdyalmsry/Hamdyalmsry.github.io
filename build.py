@@ -1,0 +1,98 @@
+import base64,os
+if os.path.exists('avatar.b64'): open('avatar.webp','wb').write(base64.b64decode(open('avatar.b64').read()))
+import json,re,html
+CH="https://www.youtube.com/@hamdial-masr"
+LI="https://www.linkedin.com/in/hamdiaimasry"
+DATA=json.load(open("data.json",encoding="utf-8"))
+CSS=open("style.css").read().replace("\n","")
+AR=str.maketrans("٠١٢٣٤٥٦٧٨٩","0123456789")
+E=html.escape
+def bd(t): return re.sub(r"([A-Za-z]+)",r"<bdi>\1</bdi>",t)
+def epnum(t):
+    m=re.search(r"حلقة\s*(\d+)",t.translate(AR)); return int(m.group(1)) if m else None
+def fdate(iso): return "<bdi>"+iso[:10]+"</bdi>"
+def drive(desc):
+    m=re.search(r"https://drive\.google\.com/\S+",desc); return m.group(0) if m else None
+def paras(desc):
+    out=[]
+    for p in re.split(r"\n\s*\n",desc.strip()):
+        p=p.strip()
+        if not p or p.startswith("#") or "ملف التمرين" in p and "drive.google" in p: continue
+        out.append(p)
+    return out
+V=DATA["videos"]
+for v in V: v["ep"]=epnum(v["title"]); v["file"]=drive(v["desc"]); v["paras"]=paras(v["desc"])
+live={v["ep"] for v in V if v["ep"]}
+PLANNED=[p for p in DATA["planned"] if p["n"] not in live]
+SITE=DATA.get("site_url","").rstrip("/")
+PAGES=[]
+FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1d41'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23ffc531' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E"
+SUB=CH+"?sub_confirmation=1"
+def og_extra(path):
+    if not SITE: return ""
+    return f'<meta property="og:url" content="{SITE}/{path}"><meta property="og:image" content="{SITE}/avatar.webp"><link rel="canonical" href="{SITE}/{path}">'
+def page(path,title,body,active,desc="مدونة قناة حمدي المصري: كورس تحليل البيانات من الصفر، Excel وSQL وPower BI."):
+    PAGES.append(path)
+    d=""
+    nav=[("index.html","الرئيسية","home"),("course.html","الكورس","course"),("resources.html","الملفات","res"),("about.html","عن القناة وتواصل","about")]
+    links="".join(f'<a href="{d}{h}"{" class=on" if k==active else ""}>{t}</a>' for h,t,k in nav)
+    return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)} | حمدي المصري</title><meta name="description" content="{E(desc[:155])}"><meta name="theme-color" content="#0a1d41"><link rel="icon" href="{FAV}">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="حمدي المصري"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc[:155])}">{og_extra(path)}
+<link rel="alternate" type="application/atom+xml" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCJZRe-Xxx8EReQmYX7rvUfQ">
+<style>{CSS}</style></head><body><a class="skip" href="#main">تخطي للمحتوى</a>
+<header class="top"><div class="wrap"><a class="brand" href="{d}index.html"><img src="{d}avatar.webp" alt="" width="32" height="32">حمدي المصري</a><nav>{links}</nav><a class="sub" href="{SUB}">اشترك في القناة</a></div></header>
+<main id="main">{body}</main>
+<footer><div class="wrap"><p>© 2026 حمدي المصري</p><p>الموقع ده اتعمل بمساعدة الذكاء الاصطناعي. الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية.</p></div></footer></body></html>'''
+def post_card(v,d=""):
+    ex=E(v["paras"][0][:140]) if v["paras"] else ""
+    tag=f'<span class="n">حلقة {v["ep"]}</span>' if v["ep"] else '<span class="n">فيديو</span>'
+    return f'<a class="ep" href="{d}v-{v["vid"]}.html"><div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div><h3>{E(v["title"])}</h3><span class="mut">{ex}</span></a>'
+home=f'''<div class="hero"><div class="wrap"><div><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
+<p>شرح تحليل البيانات خطوة بخطوة: Excel وSQL وPower BI، بأمثلة بسيطة وملفات تمرين تحملها وتجرب بنفسك.</p>
+<div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a><a class="btn o" href="{SUB}">اشترك</a></div>
+<div class="stats"><span>26 حلقة مخططة</span><span>5 مراحل</span><span>ملفات تمرين مجانية</span></div></div>
+<img class="avatar" decoding="async" src="avatar.webp" alt="حمدي المصري" width="190" height="190"></div></div>
+<section><div class="wrap"><h2>آخر الفيديوهات</h2><p class="lead">أي فيديو جديد على القناة بيظهر هنا لوحده، الأحدث الأول.</p>
+<div class="grid">{"".join(post_card(v) for v in V)}</div>
+<div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>'''
+open("index.html","w").write(page("index.html","آخر الفيديوهات",home,"home","آخر فيديوهات قناة حمدي المصري: كورس تحليل البيانات من الصفر مع ملفات تمرين مجانية."))
+# صفحات الفيديوهات
+for i,v in enumerate(V):
+    f=f'<h3>ملف التمرين</h3><a class="btn y" href="{E(v["file"])}">حمّل ملف التمرين</a>' if v["file"] else ""
+    ps="".join(f"<p>{bd(E(p)).replace(chr(10),'<br>')}</p>" for p in v["paras"])
+    nw=V[i-1] if i>0 else None; ol=V[i+1] if i<len(V)-1 else None
+    nav=f'<div class="pn">{"<a href=v-%s.html>→ الأقدم</a>"%ol["vid"] if ol else "<span></span>"}{"<a href=v-%s.html>الأحدث ←</a>"%nw["vid"] if nw else "<span></span>"}</div>'
+    body=f'''<section><div class="wrap narrow"><p class="crumb"><a href="../index.html">الرئيسية</a> / {fdate(v["published"])}</p><h2>{E(v["title"])}</h2>
+<div class="video"><button type="button" onclick="this.parentNode.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/{v["vid"]}?autoplay=1&quot; title=&quot;video&quot; allow=&quot;autoplay&quot; allowfullscreen></iframe>'">▶ شغّل الفيديو</button></div>
+<p><a class="btn y" href="https://youtu.be/{v["vid"]}">افتح على يوتيوب</a></p>{ps}{f}{nav}</div></section>'''
+    open(f"v-{v['vid']}.html","w").write(page(f"v-{v['vid']}.html",v["title"],body,"home",(v["paras"][0] if v["paras"] else v["title"])))
+# الكورس
+items=[]
+for v in V:
+    if v["ep"]: items.append((v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {v["ep"]}</span><span class="badge live">متاحة</span></div><h3>{E(v["title"])}</h3></a>'))
+for p in PLANNED:
+    items.append((p["n"],f'<div class="ep"><div class="row"><span class="n">حلقة {p["n"]}</span><span class="badge soon">قريبًا</span></div><h3>{E(p["title"])}</h3><span class="mut">{bd(E(p.get("desc","")))}</span></div>'))
+items.sort(key=lambda x:x[0])
+course=f'''<section><div class="wrap"><h2>كورس تحليل البيانات من الصفر</h2><p class="lead">بنمشي بالترتيب، وكل حلقة بتبني على اللي قبلها. بنشتغل على نفس بيانات محل عصير خيالي. الحلقة بتتحول لـ "متاحة" لوحدها أول ما تتنشر على القناة.</p>
+<div class="grid">{"".join(x[1] for x in items)}</div>
+<div class="stages"><div class="stage"><b>1.</b> الأساسيات</div><div class="stage"><b>2.</b> Excel</div><div class="stage"><b>3.</b> SQL</div><div class="stage"><b>4.</b> Power BI</div><div class="stage"><b>5.</b> مشروع كامل والشغل</div></div></div></section>'''
+open("course.html","w").write(page("course.html","الكورس",course,"course","قائمة حلقات كورس تحليل البيانات من الصفر: الأساسيات، Excel، SQL، Power BI ومشروع كامل."))
+# الملفات
+rows="".join(f'<div class="ep"><div class="row"><span class="n">{"حلقة %d"%v["ep"] if v["ep"] else "فيديو"}</span></div><h3>{E(v["title"])}</h3><a class="l" href="{E(v["file"])}">تحميل ملف التمرين (Google Drive)</a></div>' for v in V if v["file"])
+res=f'''<section><div class="wrap"><h2>الملفات والروابط</h2><p class="lead">ملفات التمرين لكل فيديو. الملف بيظهر هنا لما يتحط رابطه في وصف الفيديو.</p><div class="grid">{rows or '<p class="mut">لسه مفيش ملفات.</p>'}</div>
+<h3 style="margin-top:32px">روابط</h3><div class="links"><a href="{CH}"><b>قناة يوتيوب</b><span>youtube.com/@hamdial-masr</span></a><a href="{LI}"><b>LinkedIn</b><span>linkedin.com/in/hamdiaimasry</span></a></div>
+<div class="note">الأرقام في ملفات التمرين تجريبية (بيانات محل عصير خيالي).</div></div></section>'''
+open("resources.html","w").write(page("resources.html","الملفات والروابط",res,"res","ملفات التمرين لكل حلقة وروابط القناة."))
+ab=f'''<section><div class="wrap narrow"><img class="avatar sm" loading="lazy" decoding="async" src="avatar.webp" alt="حمدي المصري" width="120" height="120"><h2>عن القناة</h2>
+<p>أنا حمدي المصري، خريج نظم معلومات إدارية (2025) وبشتغل على تعلم تحليل البيانات. القناة دي عليها كورس عربي مبسط من الصفر، لأي حد عايز يبدأ في تحليل البيانات من غير خلفية قبل كده.</p>
+<div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية. الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div>
+<h2 style="margin-top:36px">تواصل</h2><p class="lead">أسرع طريقة تسألني أو تقترح حلقة: اكتب تعليق تحت أي فيديو على القناة. وتقدر تتواصل معايا على LinkedIn.</p>
+<div class="links"><a href="{CH}"><b>قناة يوتيوب</b><span>youtube.com/@hamdial-masr</span></a><a href="{LI}"><b>LinkedIn</b><span>linkedin.com/in/hamdiaimasry</span></a></div></div></section>'''
+open("about.html","w").write(page("about.html","عن القناة وتواصل",ab,"about","عن حمدي المصري وقناة كورس تحليل البيانات، وطريقة التواصل."))
+
+nf=page("404.html","الصفحة مش موجودة",'<section><div class="wrap narrow"><h2>الصفحة دي مش موجودة</h2><p class="lead">يمكن اللينك قديم. ارجع للرئيسية أو شوف الكورس.</p><a class="btn y" href="/index.html">الرئيسية</a></div></section>',"home","الصفحة مش موجودة.").replace('href="index.html"','href="/index.html"').replace('href="course.html"','href="/course.html"').replace('href="resources.html"','href="/resources.html"').replace('href="about.html"','href="/about.html"').replace('src="avatar','src="/avatar')
+open("404.html","w").write(nf)
+open("robots.txt","w").write("User-agent: *\nAllow: /\n"+(f"Sitemap: {SITE}/sitemap.xml\n" if SITE else ""))
+if SITE:
+    open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in PAGES if p!="404.html")+"</urlset>")
