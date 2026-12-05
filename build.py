@@ -11,7 +11,7 @@ E=html.escape
 def bd(t): return re.sub(r"([A-Za-z]+)",r"<bdi>\1</bdi>",t)
 def epnum(t):
     m=re.search(r"حلقة\s*(\d+)",t.translate(AR)); return int(m.group(1)) if m else None
-def fdate(iso): return "<bdi>"+iso[:10]+"</bdi>"
+def fdate(iso): return ("<bdi>"+iso[:10]+"</bdi>") if iso else ""
 def drive(desc):
     m=re.search(r"https://(?:drive|docs)\.google\.com/[^\s<>\"]+",desc)
     return m.group(0).rstrip(").,،") if m else None
