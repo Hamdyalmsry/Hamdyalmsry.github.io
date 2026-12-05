@@ -1,6 +1,96 @@
 {
  "videos": [
   {
+   "vid": "AmUkd9aJdc0",
+   "title": "السيرة الذاتية وملف الأعمال والمقابلة | حمدي المصري",
+   "published": "2026-12-05T15:25:29+00:00",
+   "desc": "آخر حلقة: تحويل اللي اتعلمته لشغل، من السيرة الذاتية لحد المقابلة. الحلقة كاملة: https://youtu.be/B1ooouw9N_U\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #وظايف #Shorts"
+  },
+  {
+   "vid": "5-wwhAowF4M",
+   "title": "المشروع النهائي: من السؤال للنتيجة | حمدي المصري",
+   "published": "2026-12-05T15:21:44+00:00",
+   "desc": "المشروع النهائي: كل الكورس في مشروع واحد على بيانات محل العصاير. الحلقة كاملة: https://youtu.be/7JFRMYcey3E\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #مشروع_عملي #Shorts"
+  },
+  {
+   "vid": "uAkI-Ld-kMQ",
+   "title": "لوحة Power BI كاملة في 5 ثواني | حمدي المصري",
+   "published": "2026-12-05T15:17:49+00:00",
+   "desc": "لوحة بيانات Power BI: كروت ورسوم ومقاييس في صفحة واحدة. الحلقة كاملة: https://youtu.be/mc_SX8jpv8k\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #PowerBI #Shorts"
+  },
+  {
+   "vid": "gf8rqtuf1Qg",
+   "title": "مقاييس DAX من الصفر | حمدي المصري",
+   "published": "2026-12-05T15:12:01+00:00",
+   "desc": "مقاييس DAX: إجمالي المبيعات والنسبة من الإجمالي، محسوبة مش مكتوبة. الحلقة كاملة: https://youtu.be/7MB_RZxqhSk\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #PowerBI #DAX #Shorts"
+  },
+  {
+   "vid": "n1l8NEVS8hs",
+   "title": "Power Query: نضّف بياناتك قبل التقرير | حمدي المصري",
+   "published": "2026-12-05T15:06:35+00:00",
+   "desc": "Power Query: شيل التكرار، وحّد الأسماء، وحوّل الأرقام النص لرقم. الحلقة كاملة: https://youtu.be/g59Cntt2Tb8\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #PowerBI #Shorts"
+  },
+  {
+   "vid": "lKhMSQQyRRo",
+   "title": "أول تقرير في Power BI في دقيقة | حمدي المصري",
+   "published": "2026-12-05T15:02:22+00:00",
+   "desc": "من الجدول لرسم تفاعلي في Power BI، تقرير يتفهم من نظرة. الحلقة كاملة: https://youtu.be/PTmgfZOChw0\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #PowerBI #Shorts"
+  },
+  {
+   "vid": "5rM6A-NbXqE",
+   "title": "دوال النص والتاريخ في SQL | حمدي المصري",
+   "published": "2026-12-05T14:57:32+00:00",
+   "desc": "TRIM و UPPER للنصوص، والشهر والفرق بين يومين للتواريخ. الحلقة كاملة: https://youtu.be/E5oXsSZkzTI\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
+   "vid": "-Qonc4brjOw",
+   "title": "دوال النافذة Window Functions في دقيقة | حمدي المصري",
+   "published": "2026-12-05T14:52:02+00:00",
+   "desc": "Window Functions: ترتيب ومقارنة وإجمالي متراكم جوه نفس الاستعلام. الحلقة كاملة: https://youtu.be/Jo8myzej19Y\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
+   "vid": "YtfnFiHOjP8",
+   "title": "VIEW: استعلام محفوظ باسم تستخدمه كجدول | حمدي المصري",
+   "published": "2026-12-05T14:47:21+00:00",
+   "desc": "VIEW: تكتب الاستعلام مرة، وتحفظه باسم، وتستخدمه كأنه جدول. الحلقة كاملة: https://youtu.be/y-ffzxQ57y8\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
+   "vid": "5boaNMaEeZw",
+   "title": "CTE وكلمة WITH: قسّم الاستعلام الكبير | حمدي المصري",
+   "published": "2026-12-05T14:42:22+00:00",
+   "desc": "WITH و CTE: تدي اسم لكل جزء من الاستعلام وتستخدمه، فيبقى مقروء. الحلقة كاملة: https://youtu.be/w9s-9HIyqSU\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
+   "vid": "K5tEOVAnw_c",
+   "title": "الاستعلام الفرعي Subquery في دقيقة | حمدي المصري",
+   "published": "2026-12-05T14:36:58+00:00",
+   "desc": "Subquery: استعلام جوه استعلام، عشان تجاوب سؤال زي \"مين أكبر من المتوسط؟\". الحلقة كاملة: https://youtu.be/93BeQVNna_g\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
+   "vid": "zPyMbIGkxPI",
+   "title": "JOIN: ربط الجداول وتقارير بالأسماء | حمدي المصري",
+   "published": "2026-12-05T14:32:32+00:00",
+   "desc": "JOIN: تربط الفواتير بجدول الأصناف وتطلع تقرير بالأسماء. الحلقة كاملة: https://youtu.be/fphalnNBe2c\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
+   "vid": "jWeaMD4zT0E",
+   "title": "GROUP BY: تجميع الصفوف وحساب الإجماليات | حمدي المصري",
+   "published": "2026-12-05T14:28:17+00:00",
+   "desc": "GROUP BY: تلاتين صف يبقوا تلات صفوف، صف لكل صنف. الحلقة كاملة: https://youtu.be/_8AbOJfRQDg\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
+   "vid": "m9jCeTrMeaU",
+   "title": "فلترة الصفوف بـ WHERE | حمدي المصري",
+   "published": "2026-12-05T14:20:27+00:00",
+   "desc": "WHERE: تجيب الصفوف اللي تحقق شرط بس، أرقام ونصوص وتواريخ. الحلقة كاملة: https://youtu.be/HQDEt6H-frc\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
+   "vid": "n9kF9KpTzY0",
+   "title": "أول استعلام SQL: SELECT و FROM | حمدي المصري",
+   "published": "2026-12-05T14:15:24+00:00",
+   "desc": "أول استعلام بإيدك: SELECT و FROM خطوة بخطوة. الحلقة كاملة: https://youtu.be/g6625liYFXc\nالأرقام تجريبية للتعلم. الصوت مولّد بالذكاء الاصطناعي.\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #SQL #Shorts"
+  },
+  {
    "vid": "x2oSUyEs78s",
    "title": "كورس تحليل البيانات - حلقة 1",
    "published": "2026-12-02T15:32:50+00:00",
