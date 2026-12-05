@@ -13,17 +13,25 @@ def epnum(t):
     m=re.search(r"حلقة\s*(\d+)",t.translate(AR)); return int(m.group(1)) if m else None
 def fdate(iso): return "<bdi>"+iso[:10]+"</bdi>"
 def drive(desc):
-    m=re.search(r"https://drive\.google\.com/\S+",desc); return m.group(0) if m else None
+    m=re.search(r"https://(?:drive|docs)\.google\.com/[^\s<>\"]+",desc)
+    return m.group(0).rstrip(").,،") if m else None
 def paras(desc):
     out=[]
     for p in re.split(r"\n\s*\n",desc.strip()):
         p=p.strip()
-        if not p or p.startswith("#") or "ملف التمرين" in p and "drive.google" in p: continue
+        if not p or p.startswith("#") or re.search(r"google\.com/(?:file|spreadsheets|document)",p) or "ملف التمرين" in p: continue
         out.append(p)
     return out
+SHORT=re.compile(r"#shorts?\b|#ريلز|#reels|#short",re.I)
 V=DATA["videos"]
-for v in V: v["ep"]=epnum(v["title"]); v["file"]=drive(v["desc"]); v["paras"]=paras(v["desc"])
-live={v["ep"] for v in V if v["ep"]}
+for v in V:
+    v["ep"]=v.get("ep") or (epnum(v["title"]) if v.get("kind","ep")!="short" else None)
+    v["kind"]=v.get("kind") or ("ep" if v["ep"] else ("short" if SHORT.search(v.get("desc","")) else "video"))
+    v["file"]=drive(v["desc"]); v["paras"]=paras(v["desc"])
+EPS=[v for v in V if v["kind"]=="ep"]
+SHORTS=[v for v in V if v["kind"]=="short"]
+OTHER=[v for v in V if v["kind"] not in ("ep","short")]
+live={v["ep"] for v in EPS if v["ep"]}
 PLANNED=[p for p in DATA["planned"] if p["n"] not in live]
 SITE=DATA.get("site_url","").rstrip("/")
 PAGES=[]
@@ -47,16 +55,20 @@ def page(path,title,body,active,desc="مدونة قناة حمدي المصري:
 <footer><div class="wrap"><p>© 2026 حمدي المصري</p><p>الموقع ده اتعمل بمساعدة الذكاء الاصطناعي. الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية.</p></div></footer></body></html>'''
 def post_card(v,d=""):
     ex=E(v["paras"][0][:140]) if v["paras"] else ""
-    tag=f'<span class="n">حلقة {v["ep"]}</span>' if v["ep"] else '<span class="n">فيديو</span>'
+    tag=(f'<span class="n">حلقة {v["ep"]}</span>' if v["kind"]=="ep" and v["ep"] else ('<span class="n">ريل</span>' if v["kind"]=="short" else '<span class="n">فيديو</span>'))
     return f'<a class="ep" href="{d}v-{v["vid"]}.html"><div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div><h3>{E(v["title"])}</h3><span class="mut">{ex}</span></a>'
+EXTRA=sorted(SHORTS+OTHER,key=lambda v:v["published"],reverse=True)
+shorts_html=""
+if EXTRA:
+    shorts_html=f'<section><div class="wrap"><h2>ريلز ومقاطع قصيرة</h2><p class="lead">مقاطع قصيرة من نفس المحتوى، منفصلة عن حلقات الكورس.</p><div class="grid">{"".join(post_card(v) for v in EXTRA)}</div></div></section>'
 home=f'''<div class="hero"><div class="wrap"><div><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
 <p>شرح تحليل البيانات خطوة بخطوة: Excel وSQL وPower BI، بأمثلة بسيطة وملفات تمرين تحملها وتجرب بنفسك.</p>
 <div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a><a class="btn o" href="{SUB}">اشترك</a></div>
 <div class="stats"><span>26 حلقة مخططة</span><span>5 مراحل</span><span>ملفات تمرين مجانية</span></div></div>
 <img class="avatar" decoding="async" src="avatar.webp" alt="حمدي المصري" width="190" height="190"></div></div>
-<section><div class="wrap"><h2>آخر الفيديوهات</h2><p class="lead">أي فيديو جديد على القناة بيظهر هنا لوحده، الأحدث الأول.</p>
-<div class="grid">{"".join(post_card(v) for v in V)}</div>
-<div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>'''
+<section><div class="wrap"><h2>آخر الحلقات</h2><p class="lead">كل حلقة جديدة بتظهر هنا لوحدها أول ما تتنشر على القناة، الأحدث الأول.</p>
+<div class="grid">{"".join(post_card(v) for v in EPS)}</div>
+<div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>{shorts_html}'''
 open("index.html","w").write(page("index.html","آخر الفيديوهات",home,"home","آخر فيديوهات قناة حمدي المصري: كورس تحليل البيانات من الصفر مع ملفات تمرين مجانية."))
 # صفحات الفيديوهات
 for i,v in enumerate(V):
