@@ -17,9 +17,13 @@ def drive(desc):
     return m.group(0).rstrip(").,،") if m else None
 def paras(desc):
     out=[]
-    for p in re.split(r"\n\s*\n",desc.strip()):
+    for p in desc.split("\n"):
         p=p.strip()
-        if not p or p.startswith("#") or re.search(r"google\.com/(?:file|spreadsheets|document)",p) or "ملف التمرين" in p: continue
+        if not p or p.startswith("#"): continue
+        if re.search(r"google\.com/(?:file|spreadsheets|document)",p): continue
+        if "ملف التمرين" in p or "ملف قاعدة البيانات" in p: continue
+        if p.startswith(("موقعي","الموقع","للتواصل")): continue
+        if "مولّد بالذكاء" in p or "مولد بالذكاء" in p: continue
         out.append(p)
     return out
 SHORT=re.compile(r"#shorts?\b|#ريلز|#reels|#short",re.I)
@@ -53,8 +57,14 @@ def page(path,title,body,active,desc="مدونة قناة حمدي المصري:
 <header class="top"><div class="wrap"><a class="brand" href="{d}index.html"><img src="{d}avatar.webp" alt="" width="32" height="32">حمدي المصري</a><nav>{links}</nav><a class="sub" href="{SUB}">اشترك في القناة</a></div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><p>© 2026 حمدي المصري</p><p>الموقع ده اتعمل بمساعدة الذكاء الاصطناعي. الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية.</p></div></footer></body></html>'''
+def excerpt(v,n=140):
+    for p in v["paras"]:
+        t=re.sub(r"https?://\S+","",p)
+        t=re.sub(r"#\S+","",t).strip(" :-،|")
+        if len(t)>40: return t[:n]
+    return ""
 def post_card(v,d=""):
-    ex=E(v["paras"][0][:140]) if v["paras"] else ""
+    ex=E(excerpt(v))
     tag=(f'<span class="n">حلقة {v["ep"]}</span>' if v["kind"]=="ep" and v["ep"] else ('<span class="n">ريل</span>' if v["kind"]=="short" else '<span class="n">فيديو</span>'))
     return f'<a class="ep" href="{d}v-{v["vid"]}.html"><div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div><h3>{E(v["title"])}</h3><span class="mut">{ex}</span></a>'
 EXTRA=sorted(SHORTS+OTHER,key=lambda v:v["published"],reverse=True)
