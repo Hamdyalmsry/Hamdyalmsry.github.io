@@ -28,7 +28,7 @@ for v in V:
     v["ep"]=v.get("ep") or (epnum(v["title"]) if v.get("kind","ep")!="short" else None)
     v["kind"]=v.get("kind") or ("ep" if v["ep"] else ("short" if SHORT.search(v.get("desc","")) else "video"))
     v["file"]=drive(v["desc"]); v["paras"]=paras(v["desc"])
-EPS=[v for v in V if v["kind"]=="ep"]
+EPS=sorted([v for v in V if v["kind"]=="ep"],key=lambda v:(v["ep"] or 0),reverse=True)
 SHORTS=[v for v in V if v["kind"]=="short"]
 OTHER=[v for v in V if v["kind"] not in ("ep","short")]
 live={v["ep"] for v in EPS if v["ep"]}
@@ -64,7 +64,7 @@ if EXTRA:
 home=f'''<div class="hero"><div class="wrap"><div><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
 <p>شرح تحليل البيانات خطوة بخطوة: Excel وSQL وPower BI، بأمثلة بسيطة وملفات تمرين تحملها وتجرب بنفسك.</p>
 <div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a><a class="btn o" href="{SUB}">اشترك</a></div>
-<div class="stats"><span>26 حلقة مخططة</span><span>5 مراحل</span><span>ملفات تمرين مجانية</span></div></div>
+<div class="stats"><span>{len(EPS)} حلقة منشورة</span><span>5 مراحل</span><span>ملفات تمرين مجانية</span></div></div>
 <img class="avatar" decoding="async" src="avatar.webp" alt="حمدي المصري" width="190" height="190"></div></div>
 <section><div class="wrap"><h2>آخر الحلقات</h2><p class="lead">كل حلقة جديدة بتظهر هنا لوحدها أول ما تتنشر على القناة، الأحدث الأول.</p>
 <div class="grid">{"".join(post_card(v) for v in EPS)}</div>
