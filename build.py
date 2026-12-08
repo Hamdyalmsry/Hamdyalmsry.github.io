@@ -5,10 +5,16 @@ import json,re,html
 CH="https://www.youtube.com/@hamdial-masr"
 LI="https://www.linkedin.com/in/hamdiaimasry"
 DATA=json.load(open("data.json",encoding="utf-8"))
+QUIZ=json.load(open("quizzes.json",encoding="utf-8"))
+JS=open("app.js",encoding="utf-8").read()
 CSS=open("style.css").read().replace("\n","")
 AR=str.maketrans("٠١٢٣٤٥٦٧٨٩","0123456789")
 E=html.escape
 def bd(t): return re.sub(r"([A-Za-z]+)",r"<bdi>\1</bdi>",t)
+def ep_title(t):
+    t=re.sub(r"^(?:ال)?حلق[ةه]\s*\d+\s*[|،:\-]\s*","",t)
+    t=re.sub(r"\s*[—–-]\s*No-Code Agentic AI\s*$","",t)
+    return re.sub(r"\s*\|\s*كورس تحليل البيانات من الصفر\s*$","",t).strip()
 def epnum(t):
     m=re.search(r"حلقة\s*(\d+)",t.translate(AR)); return int(m.group(1)) if m else None
 def fdate(iso): return ("<bdi>"+iso[:10]+"</bdi>") if iso else ""
@@ -33,6 +39,17 @@ for v in V:
     v["kind"]=v.get("kind") or ("ep" if v["ep"] else ("short" if SHORT.search(v.get("desc","")) else "video"))
     v["file"]=drive(v["desc"]); v["paras"]=paras(v["desc"])
 EPS=sorted([v for v in V if v["kind"]=="ep"],key=lambda v:(v["ep"] or 0),reverse=True)
+# حلقات كورس تحليل البيانات بس (من غير سلسلة الـAgentic اللي رقمها بيتكرر)
+COURSE={}
+for v in V:
+    if v.get("ep") and v["ep"]<=32 and "كورس تحليل البيانات" in v["title"] and v["ep"] not in COURSE:
+        COURSE[v["ep"]]=v
+LEVELS=QUIZ["levels"]
+PASSMARK=QUIZ.get("pass",5)
+def level_of(ep):
+    for L in LEVELS:
+        if ep in L["eps"]: return L
+    return None
 SHORTS=[v for v in V if v["kind"]=="short"]
 OTHER=[v for v in V if v["kind"] not in ("ep","short")]
 live={v["ep"] for v in EPS if v["ep"]}
@@ -44,8 +61,9 @@ SUB=CH+"?sub_confirmation=1"
 def og_extra(path):
     if not SITE: return ""
     return f'<meta property="og:url" content="{SITE}/{path}"><meta property="og:image" content="{SITE}/avatar.webp"><link rel="canonical" href="{SITE}/{path}">'
-def page(path,title,body,active,desc="مدونة قناة حمدي المصري: كورس تحليل البيانات من الصفر، Excel وSQL وPower BI."):
+def page(path,title,body,active,desc="مدونة قناة حمدي المصري: كورس تحليل البيانات من الصفر، Excel وSQL وPower BI.",js=False):
     PAGES.append(path)
+    TAIL=(f"<script>{JS}</script>" if js else "")
     d=""
     nav=[("index.html","الرئيسية","home"),("course.html","الكورس","course"),("articles.html","مقالات","art"),("resources.html","الملفات","res"),("about.html","عن القناة وتواصل","about")]
     links="".join(f'<a href="{d}{h}"{" class=on" if k==active else ""}>{t}</a>' for h,t,k in nav)
@@ -56,7 +74,7 @@ def page(path,title,body,active,desc="مدونة قناة حمدي المصري:
 <style>{CSS}</style></head><body><a class="skip" href="#main">تخطي للمحتوى</a>
 <header class="top"><div class="wrap"><a class="brand" href="{d}index.html"><img src="{d}avatar.webp" alt="" width="32" height="32">حمدي المصري</a><nav>{links}</nav><a class="sub" href="{SUB}">اشترك في القناة</a></div></header>
 <main id="main">{body}</main>
-<footer><div class="wrap"><p>© 2026 حمدي المصري</p><p>الموقع ده اتعمل بمساعدة الذكاء الاصطناعي. الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية.</p></div></footer></body></html>'''
+<footer><div class="wrap"><p>© 2026 حمدي المصري</p><p>الموقع ده اتعمل بمساعدة الذكاء الاصطناعي. الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية.</p></div></footer>{TAIL}</body></html>'''
 def excerpt(v,n=140):
     for p in v["paras"]:
         t=re.sub(r"https?://\S+","",p)
@@ -74,7 +92,7 @@ if EXTRA:
 home=f'''<div class="hero"><div class="wrap"><div><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
 <p>شرح تحليل البيانات خطوة بخطوة: Excel وSQL وPower BI، بأمثلة بسيطة وملفات تمرين تحملها وتجرب بنفسك.</p>
 <div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a><a class="btn o" href="{SUB}">اشترك</a></div>
-<div class="stats"><span>{len(EPS)} حلقة منشورة</span><span>5 مراحل</span><span>ملفات تمرين مجانية</span></div></div>
+<div class="stats"><span>{len(COURSE)} حلقة منشورة</span><span>6 مراحل</span><span>ملفات تمرين مجانية</span></div></div>
 <img class="avatar" decoding="async" src="avatar.webp" alt="حمدي المصري" width="190" height="190"></div></div>
 <section><div class="wrap"><h2>آخر الحلقات</h2><p class="lead">كل حلقة جديدة بتظهر هنا لوحدها أول ما تتنشر على القناة، الأحدث الأول.</p>
 <div class="grid">{"".join(post_card(v) for v in EPS)}</div>
@@ -82,25 +100,47 @@ home=f'''<div class="hero"><div class="wrap"><div><h1>كورس <span>تحليل 
 open("index.html","w").write(page("index.html","آخر الفيديوهات",home,"home","آخر فيديوهات قناة حمدي المصري: كورس تحليل البيانات من الصفر مع ملفات تمرين مجانية."))
 # صفحات الفيديوهات
 for i,v in enumerate(V):
+    _L=level_of(v.get("ep")) if (v.get("ep") and v["ep"] in COURSE and COURSE[v["ep"]]["vid"]==v["vid"]) else None
+    lvlchip=(f'<p class="mut">الحلقة دي ضمن المستوى {_L["n"]}: {E(_L["name"])} — <a href="level-{_L["n"]}.html">اختبار المستوى</a></p>') if _L else ""
     f=f'<h3>ملف التمرين</h3><a class="btn y" href="{E(v["file"])}">حمّل ملف التمرين</a>' if v["file"] else ""
     ps="".join(f"<p>{bd(E(p)).replace(chr(10),'<br>')}</p>" for p in v["paras"])
     nw=V[i-1] if i>0 else None; ol=V[i+1] if i<len(V)-1 else None
     nav=f'<div class="pn">{"<a href=v-%s.html>→ الأقدم</a>"%ol["vid"] if ol else "<span></span>"}{"<a href=v-%s.html>الأحدث ←</a>"%nw["vid"] if nw else "<span></span>"}</div>'
-    body=f'''<section><div class="wrap narrow"><p class="crumb"><a href="../index.html">الرئيسية</a> / {fdate(v["published"])}</p><h2>{E(v["title"])}</h2>
+    body=f'''<section><div class="wrap narrow"><p class="crumb"><a href="../index.html">الرئيسية</a> / {fdate(v["published"])}</p><h2>{E(v["title"])}</h2>{lvlchip}
 <div class="video"><button type="button" onclick="this.parentNode.innerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/{v["vid"]}?autoplay=1&quot; title=&quot;video&quot; allow=&quot;autoplay&quot; allowfullscreen></iframe>'">▶ شغّل الفيديو</button></div>
 <p><a class="btn y" href="https://youtu.be/{v["vid"]}">افتح على يوتيوب</a></p>{ps}{f}{nav}</div></section>'''
     open(f"v-{v['vid']}.html","w").write(page(f"v-{v['vid']}.html",v["title"],body,"home",(v["paras"][0] if v["paras"] else v["title"])))
 # الكورس
 items=[]
-for v in V:
-    if v["ep"]: items.append((v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {v["ep"]}</span><span class="badge live">متاحة</span></div><h3>{E(v["title"])}</h3></a>'))
+for n in sorted(COURSE):
+    v=COURSE[n]
+    items.append((0,n,f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {n}</span><span class="badge live">متاحة</span></div><h3>{E(ep_title(v["title"]))}</h3></a>'))
 for p in PLANNED:
-    items.append((p["n"],f'<div class="ep"><div class="row"><span class="n">حلقة {p["n"]}</span><span class="badge soon">قريبًا</span></div><h3>{E(p["title"])}</h3><span class="mut">{bd(E(p.get("desc","")))}</span></div>'))
-items.sort(key=lambda x:x[0])
+    if p["n"] in COURSE: continue
+    items.append((0,p["n"],f'<div class="ep"><div class="row"><span class="n">حلقة {p["n"]}</span><span class="badge soon">قريبًا</span></div><h3>{E(p["title"])}</h3><span class="mut">{bd(E(p.get("desc","")))}</span></div>'))
+AGENTIC=sorted([v for v in V if v.get("kind")=="ep" and v.get("ep") and "Agentic" in v["title"]],key=lambda v:v["ep"])
+OTHER_VID=sorted([v for v in V if v.get("kind")=="ep" and v.get("ep") and v["vid"] not in {c["vid"] for c in COURSE.values()} and "Agentic" not in v["title"]],key=lambda v:v["ep"])
+for v in AGENTIC:
+    items.append((1,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {v["ep"]} · سلسلة No-Code Agentic AI</span><span class="badge live">متاحة</span></div><h3>{E(ep_title(v["title"]))}</h3></a>'))
+for v in OTHER_VID:
+    items.append((2,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">فيديو إضافي</span><span class="badge live">متاح</span></div><h3>{E(ep_title(v["title"]))}</h3></a>'))
+items.sort(key=lambda x:(x[0],x[1]))
+def lvl_card(L):
+    eps=L["eps"]; n=L["n"]; cnt=len(L["qs"])
+    rng=(f"حلقات {eps[0]}–{eps[-1]}" if len(eps)>1 else f"حلقة {eps[0]}")
+    return (f'<a class="ep lvl" data-lvl="{n}" href="level-{n}.html"><div class="row"><span class="n">مستوى {n}</span>'
+            f'<span class="badge soon" data-state>مقفول</span></div><h3>{E(L["name"])}</h3>'
+            f'<span class="mut">{rng} · {cnt} أسئلة</span></a>')
+CARDS="".join(lvl_card(L) for L in LEVELS)
+PROG=(f'<div class="prog"><div class="bar"><i id="pbar"></i></div><span class="pl" id="plabel">0 من {len(LEVELS)} مستويات خلصت</span></div>')
+lvlblock=(PROG+f'<h3>المستويات والاختبارات</h3><p class="lead">كل مستوى بيفتح لما تنجح في اختبار اللي قبله. النجاح {PASSMARK} من {len(LEVELS[0]["qs"])} أسئلة على الأقل، والشهادة في الآخر.</p>'
+ f'<div class="grid">{CARDS}</div>'
+ f'<div class="actions"><a class="btn y" href="level-1.html">ابدأ من المستوى الأول</a><a class="btn o2" href="certificate.html">الشهادة</a><a class="btn o2" href="#" id="reset">امسح تقدمي</a></div>')
 course=f'''<section><div class="wrap"><h2>كورس تحليل البيانات من الصفر</h2><p class="lead">بنمشي بالترتيب، وكل حلقة بتبني على اللي قبلها. بنشتغل على نفس بيانات محل عصير خيالي. الحلقة بتتحول لـ "متاحة" لوحدها أول ما تتنشر على القناة.</p>
-<div class="grid">{"".join(x[1] for x in items)}</div>
-<div class="stages"><div class="stage"><b>1.</b> الأساسيات</div><div class="stage"><b>2.</b> Excel</div><div class="stage"><b>3.</b> SQL</div><div class="stage"><b>4.</b> Power BI</div><div class="stage"><b>5.</b> مشروع كامل والشغل</div></div></div></section>'''
-open("course.html","w").write(page("course.html","الكورس",course,"course","قائمة حلقات كورس تحليل البيانات من الصفر: الأساسيات، Excel، SQL، Power BI ومشروع كامل."))
+{lvlblock}
+<div class="grid">{"".join(x[2] for x in items)}</div>
+<div class="stages"><div class="stage"><b>1.</b> الأساسيات</div><div class="stage"><b>2.</b> Excel</div><div class="stage"><b>3.</b> SQL</div><div class="stage"><b>4.</b> Power BI</div><div class="stage"><b>5.</b> مشروع كامل والشغل</div><div class="stage"><b>6.</b> الإحصاء</div></div></div></section>'''
+open("course.html","w").write(page("course.html","الكورس",course,"course","قائمة حلقات كورس تحليل البيانات من الصفر: الأساسيات، Excel، SQL، Power BI ومشروع كامل.",js=True))
 # الملفات
 rows="".join(f'<div class="ep"><div class="row"><span class="n">{"حلقة %d"%v["ep"] if v["ep"] else "فيديو"}</span></div><h3>{E(v["title"])}</h3><a class="l" href="{E(v["file"])}">تحميل ملف التمرين (Google Drive)</a></div>' for v in V if v["file"])
 res=f'''<section><div class="wrap"><h2>الملفات والروابط</h2><p class="lead">ملفات التمرين لكل فيديو. الملف بيظهر هنا لما يتحط رابطه في وصف الفيديو.</p><div class="grid">{rows or '<p class="mut">لسه مفيش ملفات.</p>'}</div>
@@ -134,5 +174,52 @@ open("articles.html","w").write(page("articles.html","مقالات",f'<section><
 nf=page("404.html","الصفحة مش موجودة",'<section><div class="wrap narrow"><h2>الصفحة دي مش موجودة</h2><p class="lead">يمكن اللينك قديم. ارجع للرئيسية أو شوف الكورس.</p><a class="btn y" href="/index.html">الرئيسية</a></div></section>',"home","الصفحة مش موجودة.").replace('href="index.html"','href="/index.html"').replace('href="course.html"','href="/course.html"').replace('href="resources.html"','href="/resources.html"').replace('href="about.html"','href="/about.html"').replace('src="avatar','src="/avatar')
 open("404.html","w").write(nf)
 open("robots.txt","w").write("User-agent: *\nAllow: /\n"+(f"Sitemap: {SITE}/sitemap.xml\n" if SITE else ""))
+if SITE:
+    open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in PAGES if p!="404.html")+"</urlset>")
+
+# صفحات المستويات والاختبارات
+for L in LEVELS:
+    n=L["n"]; nm=E(L["name"]); eps=L["eps"]
+    lessons="".join(f'<a class="ep" href="v-{COURSE[e]["vid"]}.html"><div class="row"><span class="n">حلقة {e}</span></div><h3>{E(ep_title(COURSE[e]["title"]))}</h3></a>' for e in eps if e in COURSE)
+    qs=""
+    for i,q in enumerate(L["qs"],1):
+        opts="".join(f'<label><input type="radio" name="q{i}" value="{j}"> {E(o)}</label>' for j,o in enumerate(q["o"]))
+        qs+=f'<div class="q" data-a="{q["a"]}"><p class="qt">{i}. {E(q["q"])}</p>{opts}<p class="why" hidden>{E(q["why"])}</p></div>'
+    prev=(f'<a class="btn o2" href="level-{n-1}.html">المستوى اللي قبله</a>' if n>1 else '<a class="btn o2" href="course.html">كل المستويات</a>')
+    if n<len(LEVELS): nxt=f'<a class="btn y" id="nextlvl" href="level-{n+1}.html" hidden>المستوى اللي بعده</a>'
+    else: nxt='<a class="btn y" id="nextlvl" href="certificate.html" hidden>استلم شهادتك</a>'
+    lock=(f'<div class="note" id="lockbox" hidden>المستوى ده مقفول لحد ما تنجح في اختبار المستوى اللي قبله. <a href="level-{n-1}.html">روح للمستوى السابق</a></div>' if n>1 else '')
+    qcount=len(L["qs"])
+    body=(f'<section><div class="wrap narrow"><p class="crumb"><a href="course.html">الكورس</a> / مستوى {n}</p>'
+      f'<h2>المستوى {n}: {nm}</h2><p class="lead">{E(L["desc"])}</p>'
+      f'<div class="prog"><div class="bar"><i id="pbar"></i></div><span class="pl" id="plabel">0 من {len(LEVELS)} مستويات خلصت</span></div>'
+      f'{lock}<h3>حلقات المستوى</h3><div class="grid">{lessons}</div>'
+      f'<div id="quizhead"><h3>اختبار المستوى</h3><p class="lead">{qcount} أسئلة اختيار من متعدد. لازم تجيب {PASSMARK} صح على الأقل عشان تعدّي.</p></div>'
+      f'<form id="quiz" data-level="{n}" data-pass="{PASSMARK}">{qs}'
+      f'<div class="actions"><button class="btn navy" type="submit" id="submitq">صحّح الاختبار</button><button class="btn o2" type="button" id="retry" hidden>حاول تاني</button></div></form>'
+      f'<div id="result" class="result" hidden></div>'
+      f'<div class="actions">{prev}{nxt}</div></div></section>')
+    open(f"level-{n}.html","w").write(page(f"level-{n}.html",f"مستوى {n}: {L['name']}",body,"course",L["desc"],js=True))
+
+# صفحة الشهادة
+certbody = """<section><div class="wrap narrow" id="certArea"><p class="crumb"><a href="course.html">الكورس</a> / الشهادة</p>
+<h2>شهادة إتمام الكورس</h2>
+<div class="note" id="certgate" hidden>الشهادة بتتفتح لما تنجح في اختبارات المستويات الستة كلها. لسه عندك مستويات مفتوحة، شوف تقدمك من <a href="course.html">صفحة الكورس</a>.</div>
+<div id="certbody" hidden>
+<form id="nameform" class="noprint"><label for="cname"><b>اكتب اسمك زي ما تحب يطلع في الشهادة</b></label>
+<div class="actions"><input id="cname" name="cname" type="text" maxlength="60" placeholder="الاسم" style="flex:1;min-width:220px;padding:12px;border:1px solid #e3e6ef;border-radius:10px;font-family:inherit;font-size:16px">
+<button class="btn navy" type="submit">اعرض الشهادة</button></div></form>
+<div class="cert" id="cert" hidden><span class="cy">شهادة إتمام</span>
+<h2>كورس تحليل البيانات من الصفر</h2>
+<p class="cd">تشهد قناة حمدي المصري إن</p>
+<div class="cn" id="outname">—</div><div class="cline"></div>
+<p class="cd">خلّص مستويات الكورس الستة ونجح في اختباراتها:<br>الأساسيات، Excel، SQL، Power BI، مشروع كامل والشغل، والإحصاء.</p>
+<p class="cd">التاريخ: <bdi id="cdate"></bdi></p>
+<div class="seal">حمدي<br>المصري</div>
+<p class="cf">قناة حمدي المصري، youtube.com/@hamdial-masr<br>شهادة إتمام كورس على القناة، مش معتمدة من أي جهة، ومش ضمان لوظيفة.</p></div>
+<div class="actions noprint"><button class="btn y" id="printcert" type="button">اطبع أو احفظ PDF</button><a class="btn o2" href="course.html">رجوع للكورس</a></div>
+</div></div></section>"""
+open("certificate.html","w").write(page("certificate.html","شهادة إتمام الكورس",certbody,"course","شهادة إتمام كورس تحليل البيانات من الصفر على قناة حمدي المصري.",js=True))
+# إعادة بناء الـsitemap بعد صفحات المستويات والشهادة
 if SITE:
     open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in PAGES if p!="404.html")+"</urlset>")
