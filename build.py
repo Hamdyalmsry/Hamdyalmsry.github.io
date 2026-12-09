@@ -56,7 +56,17 @@ live={v["ep"] for v in EPS if v["ep"]}
 PLANNED=[p for p in DATA["planned"] if p["n"] not in live]
 SITE=DATA.get("site_url","").rstrip("/")
 # فيديوهات ليها صفحة ثابتة مكتوبة بإيدينا بدل الصفحة المولّدة
-FIXED={"u1rjiFQRguc":"pivot-table.html"}
+SPECIAL=[
+ {"vid":"Lki_waI_t2g","path":"data-entry-form.html","label":"فيديو إضافي · نموذج إدخال بيانات",
+  "title":"نموذج إدخال بيانات تلقائي في Excel: اعمل برنامج إدخال بنفسك (بدون برمجة)","date":"2026-12-09",
+  "note":"شيت «نموذج» وشيت «قاعدة البيانات»، وماكرو SaveInvoice في Basic.",
+  "file":"https://drive.google.com/file/d/12Ohh0u-C3pm6FUc4jvUQsSaKychoU9bP/view"},
+ {"vid":"u1rjiFQRguc","path":"pivot-table.html","label":"فيديو إضافي · Pivot Table",
+  "title":"شرح Pivot Table بالعربي من الصفر","date":"2026-12-09",
+  "note":"الشرح الكامل من الصفر خطوة بخطوة، مع ملفات التمرين.",
+  "file":"https://drive.google.com/file/d/1RbkX0ARn3Ez2Xxa_UxhihNotf3LDmnUl/view"},
+]
+FIXED={x["vid"]:x["path"] for x in SPECIAL}
 def ppath(v): return FIXED.get(v["vid"],"v-%s.html"%v["vid"])
 # سطر توضيحي تحت عنوان الكارت في فهرس الكورس (نص بس، مش بيغيّر اللينك)
 NOTES={"4LcF1zaa-H0":"مقدمة قصيرة للفكرة جوه تسلسل الكورس، قبل التطبيق الكامل.",
@@ -95,17 +105,22 @@ def post_card(v,d=""):
     ex=E(excerpt(v))
     tag=(f'<span class="n">حلقة {v["ep"]}</span>' if v["kind"]=="ep" and v["ep"] else ('<span class="n">ريل</span>' if v["kind"]=="short" else '<span class="n">فيديو</span>'))
     return f'<a class="ep" href="{d}{ppath(v)}"><div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div><h3>{E(v["title"])}</h3><span class="mut">{ex}</span></a>'
-EXTRA=sorted(SHORTS+OTHER,key=lambda v:v["published"],reverse=True)
+EXTRA=sorted([v for v in SHORTS+OTHER if v["vid"] not in FIXED],key=lambda v:v["published"],reverse=True)
 shorts_html=""
 if EXTRA:
     shorts_html=f'<section><div class="wrap"><h2>ريلز ومقاطع قصيرة</h2><p class="lead">مقاطع قصيرة من نفس المحتوى، منفصلة عن حلقات الكورس.</p><div class="grid">{"".join(post_card(v) for v in EXTRA)}</div></div></section>'
+HOME_CARDS=[post_card(v) for v in EPS]
+_have={v["vid"] for v in EPS}
+for _s in SPECIAL:
+    if _s["vid"] not in _have:
+        HOME_CARDS.insert(0,f'<a class="ep" href="{_s["path"]}"><div class="row"><span class="n">درس جديد</span><span class="mut">{fdate(_s["date"])}</span></div><h3>{E(_s["title"])}</h3><span class="mut">{E(_s["note"])}</span></a>')
 home=f'''<div class="hero"><div class="wrap"><div><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
 <p>شرح تحليل البيانات خطوة بخطوة: Excel وSQL وPower BI، بأمثلة بسيطة وملفات تمرين تحملها وتجرب بنفسك.</p>
 <div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a><a class="btn o" href="{SUB}">اشترك</a></div>
 <div class="stats"><span>{len(COURSE)} حلقة منشورة</span><span>6 مراحل</span><span>ملفات تمرين مجانية</span></div></div>
 <img class="avatar" decoding="async" src="avatar.webp" alt="حمدي المصري" width="190" height="190"></div></div>
 <section><div class="wrap"><h2>آخر الحلقات</h2><p class="lead">كل حلقة جديدة بتظهر هنا لوحدها أول ما تتنشر على القناة، الأحدث الأول.</p>
-<div class="grid">{"".join(post_card(v) for v in EPS)}</div>
+<div class="grid">{"".join(HOME_CARDS)}</div>
 <div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>{shorts_html}'''
 open("index.html","w").write(page("index.html","آخر الفيديوهات",home,"home","آخر فيديوهات قناة حمدي المصري: كورس تحليل البيانات من الصفر مع ملفات تمرين مجانية."))
 # صفحات الفيديوهات
@@ -138,10 +153,10 @@ for v in AGENTIC:
     items.append((1,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {v["ep"]} · سلسلة No-Code Agentic AI</span><span class="badge live">متاحة</span></div><h3>{E(ep_title(v["title"]))}</h3>{note(v["vid"])}</a>'))
 for v in OTHER_VID:
     items.append((2,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">{TAGS.get(v["vid"],"فيديو إضافي")}</span><span class="badge live">متاح</span></div><h3>{E(ep_title(v["title"]))}</h3>{note(v["vid"])}</a>'))
-for _vid,_path in FIXED.items():
-    _fv=next((v for v in V if v["vid"]==_vid),None)
-    if _fv:
-        items.append((2,_fv.get("ep") or 900,f'<a class="ep" href="{_path}"><div class="row"><span class="n">فيديو إضافي · Pivot Table</span><span class="badge live">متاح</span></div><h3>{E(ep_title(_fv["title"]))}</h3>{note(_vid)}</a>'))
+for _s in SPECIAL:
+    _fv=next((v for v in V if v["vid"]==_s["vid"]),None)
+    _t=_fv["title"] if _fv else _s["title"]
+    items.append((2,(_fv.get("ep") if _fv and _fv.get("ep") else 900),f'<a class="ep" href="{_s["path"]}"><div class="row"><span class="n">{E(_s["label"])}</span><span class="badge live">متاح</span></div><h3>{E(ep_title(_t))}</h3><span class="mut">{E(_s["note"])}</span></a>'))
 items.sort(key=lambda x:(x[0],x[1]))
 def lvl_card(L):
     eps=L["eps"]; n=L["n"]; cnt=len(L["qs"])
@@ -161,6 +176,9 @@ course=f'''<section><div class="wrap"><h2>كورس تحليل البيانات �
 open("course.html","w").write(page("course.html","الكورس",course,"course","قائمة حلقات كورس تحليل البيانات من الصفر: الأساسيات، Excel، SQL، Power BI ومشروع كامل.",js=True))
 # الملفات
 rows="".join(f'<div class="ep"><div class="row"><span class="n">{"حلقة %d"%v["ep"] if v["ep"] else "فيديو"}</span></div><h3>{E(v["title"])}</h3><a class="l" href="{E(v["file"])}">تحميل ملف التمرين (Google Drive)</a></div>' for v in V if v["file"])
+for _s in SPECIAL:
+    if _s.get("file") and not any(v["vid"]==_s["vid"] and v.get("file") for v in V):
+        rows+=f'<div class="ep"><div class="row"><span class="n">{E(_s["label"])}</span></div><h3>{E(_s["title"])}</h3><a class="l" href="{E(_s["file"])}">تحميل ملف التمرين (Google Drive)</a></div>'
 res=f'''<section><div class="wrap"><h2>الملفات والروابط</h2><p class="lead">ملفات التمرين لكل فيديو. الملف بيظهر هنا لما يتحط رابطه في وصف الفيديو.</p><div class="grid">{rows or '<p class="mut">لسه مفيش ملفات.</p>'}</div>
 <h3 style="margin-top:32px">روابط</h3><div class="links"><a href="{CH}"><b>قناة يوتيوب</b><span>youtube.com/@hamdial-masr</span></a><a href="{LI}"><b>LinkedIn</b><span>linkedin.com/in/hamdiaimasry</span></a></div>
 <div class="note">الأرقام في ملفات التمرين تجريبية (بيانات محل عصير خيالي).</div></div></section>'''
@@ -193,7 +211,7 @@ nf=page("404.html","الصفحة مش موجودة",'<section><div class="wrap n
 open("404.html","w").write(nf)
 open("robots.txt","w").write("User-agent: *\nAllow: /\n"+(f"Sitemap: {SITE}/sitemap.xml\n" if SITE else ""))
 if SITE:
-    PAGES.append("pivot-table.html")
+    for _s in SPECIAL: PAGES.append(_s["path"])
     open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in PAGES if p!="404.html")+"</urlset>")
 
 # صفحات المستويات والاختبارات
