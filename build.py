@@ -55,6 +55,9 @@ OTHER=[v for v in V if v["kind"] not in ("ep","short")]
 live={v["ep"] for v in EPS if v["ep"]}
 PLANNED=[p for p in DATA["planned"] if p["n"] not in live]
 SITE=DATA.get("site_url","").rstrip("/")
+# فيديوهات ليها صفحة ثابتة مكتوبة بإيدينا بدل الصفحة المولّدة
+FIXED={"u1rjiFQRguc":"pivot-table.html"}
+def ppath(v): return FIXED.get(v["vid"],"v-%s.html"%v["vid"])
 PAGES=[]
 FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1d41'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23ffc531' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E"
 SUB=CH+"?sub_confirmation=1"
@@ -84,7 +87,7 @@ def excerpt(v,n=140):
 def post_card(v,d=""):
     ex=E(excerpt(v))
     tag=(f'<span class="n">حلقة {v["ep"]}</span>' if v["kind"]=="ep" and v["ep"] else ('<span class="n">ريل</span>' if v["kind"]=="short" else '<span class="n">فيديو</span>'))
-    return f'<a class="ep" href="{d}v-{v["vid"]}.html"><div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div><h3>{E(v["title"])}</h3><span class="mut">{ex}</span></a>'
+    return f'<a class="ep" href="{d}{ppath(v)}"><div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div><h3>{E(v["title"])}</h3><span class="mut">{ex}</span></a>'
 EXTRA=sorted(SHORTS+OTHER,key=lambda v:v["published"],reverse=True)
 shorts_html=""
 if EXTRA:
@@ -100,6 +103,10 @@ home=f'''<div class="hero"><div class="wrap"><div><h1>كورس <span>تحليل 
 open("index.html","w").write(page("index.html","آخر الفيديوهات",home,"home","آخر فيديوهات قناة حمدي المصري: كورس تحليل البيانات من الصفر مع ملفات تمرين مجانية."))
 # صفحات الفيديوهات
 for i,v in enumerate(V):
+    if v["vid"] in FIXED:
+        _p=FIXED[v["vid"]]
+        open("v-%s.html"%v["vid"],"w",encoding="utf-8").write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الفيديو انتقل لصفحة تانية</title>'+f'<link rel="canonical" href="{SITE}/{_p}"><meta http-equiv="refresh" content="0; url={_p}"><meta name="robots" content="noindex"></head><body><p><a href="{_p}">الفيديو على صفحة {_p}</a></p></body></html>')
+        continue
     _L=level_of(v.get("ep")) if (v.get("ep") and v["ep"] in COURSE and COURSE[v["ep"]]["vid"]==v["vid"]) else None
     lvlchip=(f'<p class="mut">الحلقة دي ضمن المستوى {_L["n"]}: {E(_L["name"])} — <a href="level-{_L["n"]}.html">اختبار المستوى</a></p>') if _L else ""
     f=f'<h3>ملف التمرين</h3><a class="btn y" href="{E(v["file"])}">حمّل ملف التمرين</a>' if v["file"] else ""
@@ -119,11 +126,15 @@ for p in PLANNED:
     if p["n"] in COURSE: continue
     items.append((0,p["n"],f'<div class="ep"><div class="row"><span class="n">حلقة {p["n"]}</span><span class="badge soon">قريبًا</span></div><h3>{E(p["title"])}</h3><span class="mut">{bd(E(p.get("desc","")))}</span></div>'))
 AGENTIC=sorted([v for v in V if v.get("kind")=="ep" and v.get("ep") and "Agentic" in v["title"]],key=lambda v:v["ep"])
-OTHER_VID=sorted([v for v in V if v.get("kind")=="ep" and v.get("ep") and v["vid"] not in {c["vid"] for c in COURSE.values()} and "Agentic" not in v["title"]],key=lambda v:v["ep"])
+OTHER_VID=sorted([v for v in V if v.get("kind")=="ep" and v.get("ep") and v["vid"] not in {c["vid"] for c in COURSE.values()} and "Agentic" not in v["title"] and v["vid"] not in FIXED],key=lambda v:v["ep"])
 for v in AGENTIC:
     items.append((1,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {v["ep"]} · سلسلة No-Code Agentic AI</span><span class="badge live">متاحة</span></div><h3>{E(ep_title(v["title"]))}</h3></a>'))
 for v in OTHER_VID:
     items.append((2,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">فيديو إضافي</span><span class="badge live">متاح</span></div><h3>{E(ep_title(v["title"]))}</h3></a>'))
+for _vid,_path in FIXED.items():
+    _fv=next((v for v in V if v["vid"]==_vid),None)
+    if _fv:
+        items.append((2,_fv.get("ep") or 900,f'<a class="ep" href="{_path}"><div class="row"><span class="n">فيديو إضافي · Pivot Table</span><span class="badge live">متاح</span></div><h3>{E(ep_title(_fv["title"]))}</h3></a>'))
 items.sort(key=lambda x:(x[0],x[1]))
 def lvl_card(L):
     eps=L["eps"]; n=L["n"]; cnt=len(L["qs"])
@@ -175,6 +186,7 @@ nf=page("404.html","الصفحة مش موجودة",'<section><div class="wrap n
 open("404.html","w").write(nf)
 open("robots.txt","w").write("User-agent: *\nAllow: /\n"+(f"Sitemap: {SITE}/sitemap.xml\n" if SITE else ""))
 if SITE:
+    PAGES.append("pivot-table.html")
     open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in PAGES if p!="404.html")+"</urlset>")
 
 # صفحات المستويات والاختبارات
