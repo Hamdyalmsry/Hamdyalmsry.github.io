@@ -58,6 +58,13 @@ SITE=DATA.get("site_url","").rstrip("/")
 # فيديوهات ليها صفحة ثابتة مكتوبة بإيدينا بدل الصفحة المولّدة
 FIXED={"u1rjiFQRguc":"pivot-table.html"}
 def ppath(v): return FIXED.get(v["vid"],"v-%s.html"%v["vid"])
+# سطر توضيحي تحت عنوان الكارت في فهرس الكورس (نص بس، مش بيغيّر اللينك)
+NOTES={"4LcF1zaa-H0":"مقدمة قصيرة للفكرة جوه تسلسل الكورس، قبل التطبيق الكامل.",
+       "u1rjiFQRguc":"الشرح الكامل من الصفر خطوة بخطوة، مع ملفات التمرين."}
+TAGS={"4LcF1zaa-H0":"حلقة ٧ من الكورس"}
+def note(vid):
+    t=NOTES.get(vid)
+    return f'<span class="mut">{E(t)}</span>' if t else ""
 PAGES=[]
 FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1d41'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23ffc531' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E"
 SUB=CH+"?sub_confirmation=1"
@@ -121,20 +128,20 @@ for i,v in enumerate(V):
 items=[]
 for n in sorted(COURSE):
     v=COURSE[n]
-    items.append((0,n,f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {n}</span><span class="badge live">متاحة</span></div><h3>{E(ep_title(v["title"]))}</h3></a>'))
+    items.append((0,n,f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {n}</span><span class="badge live">متاحة</span></div><h3>{E(ep_title(v["title"]))}</h3>{note(v["vid"])}</a>'))
 for p in PLANNED:
     if p["n"] in COURSE: continue
     items.append((0,p["n"],f'<div class="ep"><div class="row"><span class="n">حلقة {p["n"]}</span><span class="badge soon">قريبًا</span></div><h3>{E(p["title"])}</h3><span class="mut">{bd(E(p.get("desc","")))}</span></div>'))
 AGENTIC=sorted([v for v in V if v.get("kind")=="ep" and v.get("ep") and "Agentic" in v["title"]],key=lambda v:v["ep"])
 OTHER_VID=sorted([v for v in V if v.get("kind")=="ep" and v.get("ep") and v["vid"] not in {c["vid"] for c in COURSE.values()} and "Agentic" not in v["title"] and v["vid"] not in FIXED],key=lambda v:v["ep"])
 for v in AGENTIC:
-    items.append((1,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {v["ep"]} · سلسلة No-Code Agentic AI</span><span class="badge live">متاحة</span></div><h3>{E(ep_title(v["title"]))}</h3></a>'))
+    items.append((1,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">حلقة {v["ep"]} · سلسلة No-Code Agentic AI</span><span class="badge live">متاحة</span></div><h3>{E(ep_title(v["title"]))}</h3>{note(v["vid"])}</a>'))
 for v in OTHER_VID:
-    items.append((2,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">فيديو إضافي</span><span class="badge live">متاح</span></div><h3>{E(ep_title(v["title"]))}</h3></a>'))
+    items.append((2,v["ep"],f'<a class="ep" href="v-{v["vid"]}.html"><div class="row"><span class="n">{TAGS.get(v["vid"],"فيديو إضافي")}</span><span class="badge live">متاح</span></div><h3>{E(ep_title(v["title"]))}</h3>{note(v["vid"])}</a>'))
 for _vid,_path in FIXED.items():
     _fv=next((v for v in V if v["vid"]==_vid),None)
     if _fv:
-        items.append((2,_fv.get("ep") or 900,f'<a class="ep" href="{_path}"><div class="row"><span class="n">فيديو إضافي · Pivot Table</span><span class="badge live">متاح</span></div><h3>{E(ep_title(_fv["title"]))}</h3></a>'))
+        items.append((2,_fv.get("ep") or 900,f'<a class="ep" href="{_path}"><div class="row"><span class="n">فيديو إضافي · Pivot Table</span><span class="badge live">متاح</span></div><h3>{E(ep_title(_fv["title"]))}</h3>{note(_vid)}</a>'))
 items.sort(key=lambda x:(x[0],x[1]))
 def lvl_card(L):
     eps=L["eps"]; n=L["n"]; cnt=len(L["qs"])
