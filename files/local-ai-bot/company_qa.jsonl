@@ -1,0 +1,280 @@
+{"messages": [{"role": "user", "content": "إيه اسم الشركة وإيه نشاطها؟"}, {"role": "assistant", "content": "شركة النور للتوزيع، شركة توزيع مواد غذائية بالجملة، وعندها 3 فروع في المنيا وأسيوط وبني سويف."}]}
+{"messages": [{"role": "user", "content": "كام فرع للشركة وفين؟"}, {"role": "assistant", "content": "الشركة عندها 3 فروع: فرع المنيا وهو المقر الرئيسي، وفرع أسيوط، وفرع بني سويف."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد العمل في الشركة؟"}, {"role": "assistant", "content": "مواعيد العمل من السبت للخميس من 9 الصبح لـ 5 العصر، والجمعة أجازة."}]}
+{"messages": [{"role": "user", "content": "الشركة بتشتغل يوم الجمعة؟"}, {"role": "assistant", "content": "لا، الجمعة أجازة رسمية في كل الفروع."}]}
+{"messages": [{"role": "user", "content": "كام عدد العاملين في الشركة؟"}, {"role": "assistant", "content": "عدد العاملين 38 موظف وعامل على مستوى الفروع الثلاثة."}]}
+{"messages": [{"role": "user", "content": "فين المقر الرئيسي؟"}, {"role": "assistant", "content": "المقر الرئيسي في المنيا، شارع الجمهورية."}]}
+{"messages": [{"role": "user", "content": "رقم خدمة العملاء كام؟"}, {"role": "assistant", "content": "خدمة العملاء على 01000000000 من 9 الصبح لـ 5 العصر."}]}
+{"messages": [{"role": "user", "content": "إيه نظام الشغل في رمضان؟"}, {"role": "assistant", "content": "في رمضان المواعيد بتتحول من 10 الصبح لـ 4 العصر، والجمعة تفضل أجازة."}]}
+{"messages": [{"role": "user", "content": "مين مدير فرع المنيا؟"}, {"role": "assistant", "content": "مدير فرع المنيا هو أستاذ سامي عبد الرحمن."}]}
+{"messages": [{"role": "user", "content": "مواعيد فرع المنيا إيه؟"}, {"role": "assistant", "content": "فرع المنيا بيفتح من 9 الصبح لـ 5 العصر، من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "فرع المنيا رقمه كام؟"}, {"role": "assistant", "content": "رقم فرع المنيا هو 01000000001."}]}
+{"messages": [{"role": "user", "content": "عنوان فرع المنيا فين؟"}, {"role": "assistant", "content": "فرع المنيا في شارع الجمهورية، المنيا."}]}
+{"messages": [{"role": "user", "content": "كام عامل في فرع المنيا؟"}, {"role": "assistant", "content": "فرع المنيا فيه 14 عامل."}]}
+{"messages": [{"role": "user", "content": "هدف مبيعات فرع المنيا كام؟"}, {"role": "assistant", "content": "هدف فرع المنيا هو 600 ألف جنيه في الشهر."}]}
+{"messages": [{"role": "user", "content": "فرع المنيا عنده مخزن؟"}, {"role": "assistant", "content": "فرع المنيا عنده المخزن الرئيسي."}]}
+{"messages": [{"role": "user", "content": "مين اللي بيدير فرع المنيا؟"}, {"role": "assistant", "content": "اللي بيدير فرع المنيا هو أستاذ سامي عبد الرحمن."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد العمل في المنيا؟"}, {"role": "assistant", "content": "المواعيد في فرع المنيا من 9 الصبح لـ 5 العصر من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "أروح فرع المنيا إمتى؟"}, {"role": "assistant", "content": "تقدر تروح فرع المنيا من 9 الصبح لـ 5 العصر، من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "مين مدير فرع أسيوط؟"}, {"role": "assistant", "content": "مدير فرع أسيوط هو أستاذة هالة فهمي."}]}
+{"messages": [{"role": "user", "content": "مواعيد فرع أسيوط إيه؟"}, {"role": "assistant", "content": "فرع أسيوط بيفتح من 10 الصبح لـ 6 العصر، من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "فرع أسيوط رقمه كام؟"}, {"role": "assistant", "content": "رقم فرع أسيوط هو 01000000002."}]}
+{"messages": [{"role": "user", "content": "عنوان فرع أسيوط فين؟"}, {"role": "assistant", "content": "فرع أسيوط في شارع الجمهورية، أسيوط."}]}
+{"messages": [{"role": "user", "content": "كام عامل في فرع أسيوط؟"}, {"role": "assistant", "content": "فرع أسيوط فيه 12 عامل."}]}
+{"messages": [{"role": "user", "content": "هدف مبيعات فرع أسيوط كام؟"}, {"role": "assistant", "content": "هدف فرع أسيوط هو 380 ألف جنيه في الشهر."}]}
+{"messages": [{"role": "user", "content": "فرع أسيوط عنده مخزن؟"}, {"role": "assistant", "content": "فرع أسيوط عنده مخزن فرعي."}]}
+{"messages": [{"role": "user", "content": "مين اللي بيدير فرع أسيوط؟"}, {"role": "assistant", "content": "اللي بيدير فرع أسيوط هو أستاذة هالة فهمي."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد العمل في أسيوط؟"}, {"role": "assistant", "content": "المواعيد في فرع أسيوط من 10 الصبح لـ 6 العصر من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "أروح فرع أسيوط إمتى؟"}, {"role": "assistant", "content": "تقدر تروح فرع أسيوط من 10 الصبح لـ 6 العصر، من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "مين مدير فرع بني سويف؟"}, {"role": "assistant", "content": "مدير فرع بني سويف هو أستاذ كريم مصطفى."}]}
+{"messages": [{"role": "user", "content": "مواعيد فرع بني سويف إيه؟"}, {"role": "assistant", "content": "فرع بني سويف بيفتح من 9 الصبح لـ 5 العصر، من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "فرع بني سويف رقمه كام؟"}, {"role": "assistant", "content": "رقم فرع بني سويف هو 01000000003."}]}
+{"messages": [{"role": "user", "content": "عنوان فرع بني سويف فين؟"}, {"role": "assistant", "content": "فرع بني سويف في شارع صلاح سالم، بني سويف."}]}
+{"messages": [{"role": "user", "content": "كام عامل في فرع بني سويف؟"}, {"role": "assistant", "content": "فرع بني سويف فيه 9 عامل."}]}
+{"messages": [{"role": "user", "content": "هدف مبيعات فرع بني سويف كام؟"}, {"role": "assistant", "content": "هدف فرع بني سويف هو 220 ألف جنيه في الشهر."}]}
+{"messages": [{"role": "user", "content": "فرع بني سويف عنده مخزن؟"}, {"role": "assistant", "content": "فرع بني سويف عنده مخزن فرعي."}]}
+{"messages": [{"role": "user", "content": "مين اللي بيدير فرع بني سويف؟"}, {"role": "assistant", "content": "اللي بيدير فرع بني سويف هو أستاذ كريم مصطفى."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد العمل في بني سويف؟"}, {"role": "assistant", "content": "المواعيد في فرع بني سويف من 9 الصبح لـ 5 العصر من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "أروح فرع بني سويف إمتى؟"}, {"role": "assistant", "content": "تقدر تروح فرع بني سويف من 9 الصبح لـ 5 العصر، من السبت للخميس."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة الزيت؟"}, {"role": "assistant", "content": "كرتونة الزيت (12 زجاجة لتر) بسعر 480 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "الزيت بكام؟"}, {"role": "assistant", "content": "كرتونة الزيت بـ 480 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "سعر كرتونة الزيت للموزع كام؟"}, {"role": "assistant", "content": "سعرها 480 جنيه، والكرتونة فيها 12 زجاجة لتر."}]}
+{"messages": [{"role": "user", "content": "الكرتونة فيها كام الزيت؟"}, {"role": "assistant", "content": "الكرتونة فيها 12 زجاجة لتر."}]}
+{"messages": [{"role": "user", "content": "صلاحية الزيت قد إيه؟"}, {"role": "assistant", "content": "صلاحية الزيت سنة من تاريخ الإنتاج."}]}
+{"messages": [{"role": "user", "content": "الزيت بياخد نسبة قد إيه من المبيعات؟"}, {"role": "assistant", "content": "الزيت بياخد حوالي 40% من مبيعات الشهر."}]}
+{"messages": [{"role": "user", "content": "مدة صلاحية كرتونة الزيت؟"}, {"role": "assistant", "content": "سنة من تاريخ الإنتاج، وبيتخزن بعيد عن الشمس."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة السمن؟"}, {"role": "assistant", "content": "كرتونة السمن (24 علبة 700 جرام) بسعر 720 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "السمن بكام؟"}, {"role": "assistant", "content": "كرتونة السمن بـ 720 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "سعر كرتونة السمن للموزع كام؟"}, {"role": "assistant", "content": "سعرها 720 جنيه، والكرتونة فيها 24 علبة 700 جرام."}]}
+{"messages": [{"role": "user", "content": "الكرتونة فيها كام السمن؟"}, {"role": "assistant", "content": "الكرتونة فيها 24 علبة 700 جرام."}]}
+{"messages": [{"role": "user", "content": "صلاحية السمن قد إيه؟"}, {"role": "assistant", "content": "صلاحية السمن 9 شهور من تاريخ الإنتاج."}]}
+{"messages": [{"role": "user", "content": "السمن بياخد نسبة قد إيه من المبيعات؟"}, {"role": "assistant", "content": "السمن بياخد حوالي 22% من مبيعات الشهر."}]}
+{"messages": [{"role": "user", "content": "مدة صلاحية كرتونة السمن؟"}, {"role": "assistant", "content": "9 شهور من تاريخ الإنتاج، وبيتخزن بعيد عن الشمس."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة التونة؟"}, {"role": "assistant", "content": "كرتونة التونة (48 علبة) بسعر 960 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "التونة بكام؟"}, {"role": "assistant", "content": "كرتونة التونة بـ 960 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "سعر كرتونة التونة للموزع كام؟"}, {"role": "assistant", "content": "سعرها 960 جنيه، والكرتونة فيها 48 علبة."}]}
+{"messages": [{"role": "user", "content": "الكرتونة فيها كام التونة؟"}, {"role": "assistant", "content": "الكرتونة فيها 48 علبة."}]}
+{"messages": [{"role": "user", "content": "صلاحية التونة قد إيه؟"}, {"role": "assistant", "content": "صلاحية التونة سنتين من تاريخ الإنتاج."}]}
+{"messages": [{"role": "user", "content": "التونة بياخد نسبة قد إيه من المبيعات؟"}, {"role": "assistant", "content": "التونة بياخد حوالي 18% من مبيعات الشهر."}]}
+{"messages": [{"role": "user", "content": "مدة صلاحية كرتونة التونة؟"}, {"role": "assistant", "content": "سنتين من تاريخ الإنتاج، وبيتخزن بعيد عن الشمس."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة المياه؟"}, {"role": "assistant", "content": "كرتونة المياه (12 زجاجة 1.5 لتر) بسعر 60 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "المياه بكام؟"}, {"role": "assistant", "content": "كرتونة المياه بـ 60 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "سعر كرتونة المياه للموزع كام؟"}, {"role": "assistant", "content": "سعرها 60 جنيه، والكرتونة فيها 12 زجاجة 1.5 لتر."}]}
+{"messages": [{"role": "user", "content": "الكرتونة فيها كام المياه؟"}, {"role": "assistant", "content": "الكرتونة فيها 12 زجاجة 1.5 لتر."}]}
+{"messages": [{"role": "user", "content": "صلاحية المياه قد إيه؟"}, {"role": "assistant", "content": "صلاحية المياه 6 شهور من تاريخ الإنتاج."}]}
+{"messages": [{"role": "user", "content": "المياه بياخد نسبة قد إيه من المبيعات؟"}, {"role": "assistant", "content": "المياه بياخد حوالي 12% من مبيعات الشهر."}]}
+{"messages": [{"role": "user", "content": "مدة صلاحية كرتونة المياه؟"}, {"role": "assistant", "content": "6 شهور من تاريخ الإنتاج، وبيتخزن بعيد عن الشمس."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة الصابون؟"}, {"role": "assistant", "content": "كرتونة الصابون (36 قطعة) بسعر 540 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "الصابون بكام؟"}, {"role": "assistant", "content": "كرتونة الصابون بـ 540 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "سعر كرتونة الصابون للموزع كام؟"}, {"role": "assistant", "content": "سعرها 540 جنيه، والكرتونة فيها 36 قطعة."}]}
+{"messages": [{"role": "user", "content": "الكرتونة فيها كام الصابون؟"}, {"role": "assistant", "content": "الكرتونة فيها 36 قطعة."}]}
+{"messages": [{"role": "user", "content": "صلاحية الصابون قد إيه؟"}, {"role": "assistant", "content": "صلاحية الصابون 3 سنين من تاريخ الإنتاج."}]}
+{"messages": [{"role": "user", "content": "الصابون بياخد نسبة قد إيه من المبيعات؟"}, {"role": "assistant", "content": "الصابون بياخد حوالي 8% من مبيعات الشهر."}]}
+{"messages": [{"role": "user", "content": "مدة صلاحية كرتونة الصابون؟"}, {"role": "assistant", "content": "3 سنين من تاريخ الإنتاج، وبيتخزن بعيد عن الشمس."}]}
+{"messages": [{"role": "user", "content": "كام مجموعة منتجات الشركة؟"}, {"role": "assistant", "content": "4 مجموعات: زيوت وسمن، معلبات، مشروبات، ومنظفات، وعليها 5 منتجات رئيسية."}]}
+{"messages": [{"role": "user", "content": "إيه أكتر منتج بيتحرك؟"}, {"role": "assistant", "content": "أكتر منتج بيتحرك هو الزيت، بياخد حوالي 40% من مبيعات الشهر."}]}
+{"messages": [{"role": "user", "content": "إيه أقل منتج بيتحرك؟"}, {"role": "assistant", "content": "أقل منتج بيتحرك هو الصابون، بياخد حوالي 8% من المبيعات."}]}
+{"messages": [{"role": "user", "content": "فيه منتجات جديدة داخلة؟"}, {"role": "assistant", "content": "فيه خطة لدخول مجموعة العسل والمربى في الربع الأول من السنة الجاية."}]}
+{"messages": [{"role": "user", "content": "إيه الحد الأدنى للطلب؟"}, {"role": "assistant", "content": "الحد الأدنى لأي طلب من المخزن 10 كراتين إجمالي."}]}
+{"messages": [{"role": "user", "content": "فيه خصم على الكميات الكبيرة؟"}, {"role": "assistant", "content": "أي طلب فوق 100 كرتونة بياخد خصم 5%، وفوق 300 كرتونة 8%."}]}
+{"messages": [{"role": "user", "content": "خصم الموزع كام؟"}, {"role": "assistant", "content": "5% فوق 100 كرتونة، و8% فوق 300 كرتونة."}]}
+{"messages": [{"role": "user", "content": "التوصيل بياخد كام يوم؟"}, {"role": "assistant", "content": "جوه المحافظة من يوم لـ يومين، وبين المحافظات من 3 لـ 5 أيام."}]}
+{"messages": [{"role": "user", "content": "التوصيل بكام؟"}, {"role": "assistant", "content": "التوصيل مجاني لأي طلب فوق 50 كرتونة، وتحت كده بـ 150 جنيه."}]}
+{"messages": [{"role": "user", "content": "التوصيل مجاني إمتى؟"}, {"role": "assistant", "content": "لأي طلب فوق 50 كرتونة."}]}
+{"messages": [{"role": "user", "content": "مين شركة النقل؟"}, {"role": "assistant", "content": "التوصيل بيتعمل بعربيات الشركة، وعندنا 4 عربيات نقل."}]}
+{"messages": [{"role": "user", "content": "العربية بتتحمل كام كرتونة؟"}, {"role": "assistant", "content": "العربية الواحدة بتتحمل 180 كرتونة في المتوسط."}]}
+{"messages": [{"role": "user", "content": "الطلبات بتتسجل إزاي؟"}, {"role": "assistant", "content": "الطلبات بتتجمع على واتساب المندوب وبعدين بتتسجل على ملف الإكسيل بتاع الفرع."}]}
+{"messages": [{"role": "user", "content": "إيه سياسة الإرجاع؟"}, {"role": "assistant", "content": "المرتجع بيتقبل خلال 7 أيام لو الكرتونة مقفولة والغلاف سليم."}]}
+{"messages": [{"role": "user", "content": "المرتجع بياخد كام يوم؟"}, {"role": "assistant", "content": "خلال 7 أيام من الاستلام، وبشرط إن الكرتونة مقفولة."}]}
+{"messages": [{"role": "user", "content": "المنتج التالف بيتعامل معاه إزاي؟"}, {"role": "assistant", "content": "بيتصور ويتعمل محضر تالف، وبيتبدل في الطلب اللي بعده."}]}
+{"messages": [{"role": "user", "content": "إيه هدف تقليل التالف؟"}, {"role": "assistant", "content": "الهدف تقليل التالف لـ 1% من قيمة المخزون في السنة."}]}
+{"messages": [{"role": "user", "content": "إيه شروط الدفع؟"}, {"role": "assistant", "content": "الدفع كاش عند الاستلام أو تحويل بنكي مقدم، ومفيش شيكات."}]}
+{"messages": [{"role": "user", "content": "الدفع بيبقى إزاي؟"}, {"role": "assistant", "content": "كاش عند الاستلام أو تحويل بنكي مقدم، والشيكات مش مقبولة."}]}
+{"messages": [{"role": "user", "content": "فيه آجل للعملاء؟"}, {"role": "assistant", "content": "الآجل للعملاء القدام بس، لحد 30 يوم وبحد أقصى 20 ألف جنيه."}]}
+{"messages": [{"role": "user", "content": "الآجل كام يوم؟"}, {"role": "assistant", "content": "لحد 30 يوم، وبحد أقصى 20 ألف جنيه للعميل."}]}
+{"messages": [{"role": "user", "content": "مين بيوافق على الآجل؟"}, {"role": "assistant", "content": "مدير الفرع ومسؤول الحسابات مع بعض."}]}
+{"messages": [{"role": "user", "content": "إيه شروط فتح حساب موزع جديد؟"}, {"role": "assistant", "content": "سجل تجاري، بطاقة ضريبية، صورة البطاقة، وأول طلب 20 كرتونة."}]}
+{"messages": [{"role": "user", "content": "مين بيفتح حساب الموزعين؟"}, {"role": "assistant", "content": "مسؤول الحسابات بيفتحه بعد موافقة مدير الفرع."}]}
+{"messages": [{"role": "user", "content": "إيه نظام الأجازات السنوية؟"}, {"role": "assistant", "content": "21 يوم في السنة، وبتتقدم قبلها بأسبوع على الأقل."}]}
+{"messages": [{"role": "user", "content": "الأجازة السنوية كام يوم؟"}, {"role": "assistant", "content": "21 يوم في السنة."}]}
+{"messages": [{"role": "user", "content": "فيه أجازة مرضية؟"}, {"role": "assistant", "content": "7 أيام في السنة بتقرير طبي معتمد."}]}
+{"messages": [{"role": "user", "content": "مين بيوافق على الأجازة؟"}, {"role": "assistant", "content": "المدير المباشر، ولو أكتر من 5 أيام لازم موافقة مدير الفرع."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد الحضور والانصراف؟"}, {"role": "assistant", "content": "الحضور قبل 9:15 الصبح، والتأخير بعد 3 مرات في الشهر بيتخصم منه يوم."}]}
+{"messages": [{"role": "user", "content": "الشغل الجمعة بيتحسب إزاي؟"}, {"role": "assistant", "content": "بيتحسب إضافي بأجر يوم ونص."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد صرف المرتبات؟"}, {"role": "assistant", "content": "المرتبات بتتصرف يوم 28 من كل شهر."}]}
+{"messages": [{"role": "user", "content": "إيه نظام الحوافز الشهرية؟"}, {"role": "assistant", "content": "حافز 500 جنيه للفرد في الفرع اللي بيحقق 100% من هدفه."}]}
+{"messages": [{"role": "user", "content": "إيه مدة التجربة للموظف الجديد؟"}, {"role": "assistant", "content": "3 شهور، وبتتقيم آخر الشهر التالت."}]}
+{"messages": [{"role": "user", "content": "مين بيعمل تقييم الموظف الجديد؟"}, {"role": "assistant", "content": "المدير المباشر ومدير الفرع مع بعض."}]}
+{"messages": [{"role": "user", "content": "إيه عقوبة البيع بأقل من السعر؟"}, {"role": "assistant", "content": "حساب الموزع بيتوقف شهر كامل."}]}
+{"messages": [{"role": "user", "content": "إيه سياسة استخدام عربيات الشركة؟"}, {"role": "assistant", "content": "للشغل الرسمي بس، وأي استخدام شخصي محتاج إذن كتابي."}]}
+{"messages": [{"role": "user", "content": "الصيانة الدورية للعربيات كل قد إيه؟"}, {"role": "assistant", "content": "كل 10 آلاف كيلومتر أو كل 3 شهور أيهما أقرب."}]}
+{"messages": [{"role": "user", "content": "مندوب المبيعات بيستلم عمولته إمتى؟"}, {"role": "assistant", "content": "بتتحسب آخر الشهر وبتتصرف يوم 5 من الشهر اللي بعده."}]}
+{"messages": [{"role": "user", "content": "العمولة كام في المية؟"}, {"role": "assistant", "content": "2% من قيمة مبيعات المندوب بعد الخصومات."}]}
+{"messages": [{"role": "user", "content": "كام مندوب مبيعات عندنا؟"}, {"role": "assistant", "content": "9 مندوبين: 4 في المنيا، 3 في أسيوط، 2 في بني سويف."}]}
+{"messages": [{"role": "user", "content": "فيه تدريب للمندوبين؟"}, {"role": "assistant", "content": "تدريب شهري على المنتجات وأساليب البيع يوم 15 من كل شهر."}]}
+{"messages": [{"role": "user", "content": "مين المسؤول عن المخزن؟"}, {"role": "assistant", "content": "أستاذ عمرو سيد، وتحت إيده 4 عمال مخزن."}]}
+{"messages": [{"role": "user", "content": "الجرد بيتعمل إمتى؟"}, {"role": "assistant", "content": "آخر كل شهر، وجرد كامل ربع سنوي."}]}
+{"messages": [{"role": "user", "content": "مين اللي بيعمل الجرد؟"}, {"role": "assistant", "content": "مسؤول المخزن مع مسؤول الحسابات."}]}
+{"messages": [{"role": "user", "content": "إيه إجراءات استلام البضاعة من المورد؟"}, {"role": "assistant", "content": "بتراجع كرتونة كرتونة مع أمر التوريد، وأي فرق بيتكتب في محضر استلام."}]}
+{"messages": [{"role": "user", "content": "التحويل بين الفروع بيحصل إزاي؟"}, {"role": "assistant", "content": "بطلب تحويل مكتوب وموافقة مدير الفرع المستقبل."}]}
+{"messages": [{"role": "user", "content": "مين اللي بيصرف إذن الصرف؟"}, {"role": "assistant", "content": "مسؤول المخزن بعد توقيع مدير الفرع."}]}
+{"messages": [{"role": "user", "content": "إيه إجراءات إغلاق اليوم؟"}, {"role": "assistant", "content": "جرد كاش، وتوقيع مندوب المبيعات ومسؤول المخزن على إذن الصرف."}]}
+{"messages": [{"role": "user", "content": "مين بيحدث ملف المخزون؟"}, {"role": "assistant", "content": "مسؤول المخزن بعد كل إذن صرف."}]}
+{"messages": [{"role": "user", "content": "إيه هدف مبيعات الشهر للشركة؟"}, {"role": "assistant", "content": "1.2 مليون جنيه، موزعة على الفروع بنسبة المبيعات."}]}
+{"messages": [{"role": "user", "content": "إيه أهم مؤشرات الفرع؟"}, {"role": "assistant", "content": "قيمة المبيعات، ونسبة التحصيل، ومعدل دوران المخزون."}]}
+{"messages": [{"role": "user", "content": "نسبة التحصيل المستهدفة كام؟"}, {"role": "assistant", "content": "95% من مبيعات الشهر."}]}
+{"messages": [{"role": "user", "content": "إيه اللي بيحصل لو التحصيل قل؟"}, {"role": "assistant", "content": "لو قل عن 90% بيتم وقف الآجل للعميل المتأخر لحد ما يسدد."}]}
+{"messages": [{"role": "user", "content": "الفرع اللي بيحقق أقل من هدفه بيتعمل معاه إيه؟"}, {"role": "assistant", "content": "بيعمل خطة تحسين مع مدير المبيعات."}]}
+{"messages": [{"role": "user", "content": "إيه خطة التوزيع الأسبوعية؟"}, {"role": "assistant", "content": "السبت والأحد المنيا، الاثنين والثلاثاء أسيوط، الأربعاء والخميس بني سويف."}]}
+{"messages": [{"role": "user", "content": "إيه أكتر شكوى بتتكرر؟"}, {"role": "assistant", "content": "الطلبات الناقصة، والحل المقترح توقيع المندوبين على إذن الصرف قبل التحميل."}]}
+{"messages": [{"role": "user", "content": "الشكاوى بتوصل فين؟"}, {"role": "assistant", "content": "بتتسجل في سجل الشكاوى وبتراجع أسبوعيًا مع مدير الفرع."}]}
+{"messages": [{"role": "user", "content": "إيه خطة التوسع؟"}, {"role": "assistant", "content": "توسعة رابعة في المنيا الجديدة بعد ما تثبت مبيعات بني سويف."}]}
+{"messages": [{"role": "user", "content": "الاجتماع الأسبوعي إمتى؟"}, {"role": "assistant", "content": "يوم الأحد الساعة 11 الصبح، أونلاين، ومحضر الاجتماع بيتوزع على المديرين."}]}
+{"messages": [{"role": "user", "content": "مين بيكتب محضر الاجتماع؟"}, {"role": "assistant", "content": "مسؤول الحسابات، وبيوزعه في نفس اليوم."}]}
+{"messages": [{"role": "user", "content": "إيه النظام اللي الشركة بتشتغل عليه؟"}, {"role": "assistant", "content": "ملف إكسيل مشترك لكل فرع، فيه الطلبات والمخزون."}]}
+{"messages": [{"role": "user", "content": "مين مدير المبيعات؟"}, {"role": "assistant", "content": "مدير المبيعات هو أستاذ محمود الشريف."}]}
+{"messages": [{"role": "user", "content": "مين مسؤول المخزن؟"}, {"role": "assistant", "content": "مسؤول المخزن هو أستاذ عمرو سيد."}]}
+{"messages": [{"role": "user", "content": "مين مسؤول الحسابات؟"}, {"role": "assistant", "content": "مسؤول الحسابات هو أستاذة نهى إبراهيم."}]}
+{"messages": [{"role": "user", "content": "مين مسؤول السلامة؟"}, {"role": "assistant", "content": "مسؤول السلامة هو أستاذ طارق عبد الله."}]}
+{"messages": [{"role": "user", "content": "مين مسؤول خدمة العملاء؟"}, {"role": "assistant", "content": "مسؤول خدمة العملاء هو أستاذة مروة عادل."}]}
+{"messages": [{"role": "user", "content": "الزيت بكام للموزع؟"}, {"role": "assistant", "content": "كرتونة الزيت (12 زجاجة لتر) بسعر 480 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "سعر الزيت كام؟"}, {"role": "assistant", "content": "كرتونة الزيت (12 زجاجة لتر) بسعر 480 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "ينفع أرجّع بضاعة؟"}, {"role": "assistant", "content": "المرتجع بيتقبل خلال 7 أيام لو الكرتونة مقفولة والغلاف سليم."}]}
+{"messages": [{"role": "user", "content": "شروط المرتجع إيه؟"}, {"role": "assistant", "content": "المرتجع بيتقبل خلال 7 أيام لو الكرتونة مقفولة والغلاف سليم."}]}
+{"messages": [{"role": "user", "content": "بتشتغلوا من امتى لامتى؟"}, {"role": "assistant", "content": "مواعيد العمل من السبت للخميس من 9 الصبح لـ 5 العصر، والجمعة أجازة."}]}
+{"messages": [{"role": "user", "content": "مواعيد الشغل إيه؟"}, {"role": "assistant", "content": "مواعيد العمل من السبت للخميس من 9 الصبح لـ 5 العصر، والجمعة أجازة."}]}
+{"messages": [{"role": "user", "content": "بدفع إزاي؟"}, {"role": "assistant", "content": "كاش عند الاستلام أو تحويل بنكي مقدم، والشيكات مش مقبولة."}]}
+{"messages": [{"role": "user", "content": "طرق الدفع إيه؟"}, {"role": "assistant", "content": "كاش عند الاستلام أو تحويل بنكي مقدم، والشيكات مش مقبولة."}]}
+{"messages": [{"role": "user", "content": "ينفع أقسّط؟"}, {"role": "assistant", "content": "الآجل للعملاء القدام بس، لحد 30 يوم وبحد أقصى 20 ألف جنيه."}]}
+{"messages": [{"role": "user", "content": "فيه دفع آجل؟"}, {"role": "assistant", "content": "الآجل للعملاء القدام بس، لحد 30 يوم وبحد أقصى 20 ألف جنيه."}]}
+{"messages": [{"role": "user", "content": "الشحن بكام؟"}, {"role": "assistant", "content": "التوصيل مجاني لأي طلب فوق 50 كرتونة، وتحت كده بـ 150 جنيه."}]}
+{"messages": [{"role": "user", "content": "التوصيل عليه فلوس؟"}, {"role": "assistant", "content": "التوصيل مجاني لأي طلب فوق 50 كرتونة، وتحت كده بـ 150 جنيه."}]}
+{"messages": [{"role": "user", "content": "الأجازة كام يوم في السنة؟"}, {"role": "assistant", "content": "21 يوم في السنة، وبتتقدم قبلها بأسبوع على الأقل."}]}
+{"messages": [{"role": "user", "content": "نظام الإجازات إيه؟"}, {"role": "assistant", "content": "21 يوم في السنة، وبتتقدم قبلها بأسبوع على الأقل."}]}
+{"messages": [{"role": "user", "content": "لو طلبت 120 كرتونة زيت، الخصم كام؟"}, {"role": "assistant", "content": "طلبك فوق 100 كرتونة، يعني خصم 5% على إجمالي الفاتورة."}]}
+{"messages": [{"role": "user", "content": "طلب 20 كرتونة زيت، التوصيل بكام؟"}, {"role": "assistant", "content": "20 كرتونة أقل من 50، فالتوصيل بـ 150 جنيه."}]}
+{"messages": [{"role": "user", "content": "طلب 60 كرتونة سمن، التوصيل مجاني؟"}, {"role": "assistant", "content": "أيوه، فوق 50 كرتونة التوصيل مجاني."}]}
+{"messages": [{"role": "user", "content": "الفرع اللي هدفه 220 ألف جنيه هو مين؟"}, {"role": "assistant", "content": "ده فرع بني سويف."}]}
+{"messages": [{"role": "user", "content": "مين مدير الفرع اللي هدفه 380 ألف جنيه؟"}, {"role": "assistant", "content": "مدير فرع أسيوط، أستاذة هالة فهمي."}]}
+{"messages": [{"role": "user", "content": "مين مدير الفرع اللي عنده 9 عاملين؟"}, {"role": "assistant", "content": "مدير فرع بني سويف، أستاذ كريم مصطفى."}]}
+{"messages": [{"role": "user", "content": "سعر كرتونة الزيت والسمن مع بعض كام؟"}, {"role": "assistant", "content": "480 + 720 = 1200 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "لو عندي 10 كراتين مياه، الطلب مقبول؟"}, {"role": "assistant", "content": "أيوه، الحد الأدنى 10 كراتين إجمالي."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة العصير؟"}, {"role": "assistant", "content": "كرتونة العصير (24 علبة 250 مل) بسعر 360 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "العصير بكام؟"}, {"role": "assistant", "content": "كرتونة العصير بـ 360 جنيه، وفيها 24 علبة."}]}
+{"messages": [{"role": "user", "content": "صلاحية العصير قد إيه؟"}, {"role": "assistant", "content": "6 شهور من تاريخ الإنتاج."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة المكرونة؟"}, {"role": "assistant", "content": "كرتونة المكرونة (20 كيس 400 جرام) بسعر 300 جنيه."}]}
+{"messages": [{"role": "user", "content": "المكرونة بكام؟"}, {"role": "assistant", "content": "كرتونة المكرونة بـ 300 جنيه، وفيها 20 كيس."}]}
+{"messages": [{"role": "user", "content": "صلاحية المكرونة؟"}, {"role": "assistant", "content": "سنة من تاريخ الإنتاج."}]}
+{"messages": [{"role": "user", "content": "كام سعر شيكارة الأرز؟"}, {"role": "assistant", "content": "شيكارة الأرز 5 كيلو بسعر 190 جنيه للموزع."}]}
+{"messages": [{"role": "user", "content": "الأرز بكام؟"}, {"role": "assistant", "content": "شيكارة الأرز 5 كيلو بـ 190 جنيه."}]}
+{"messages": [{"role": "user", "content": "صلاحية الأرز؟"}, {"role": "assistant", "content": "سنة، وبيتخزن في مكان جاف."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة السكر؟"}, {"role": "assistant", "content": "كرتونة السكر (10 أكياس كيلو) بسعر 280 جنيه."}]}
+{"messages": [{"role": "user", "content": "السكر بكام؟"}, {"role": "assistant", "content": "كرتونة السكر بـ 280 جنيه، وفيها 10 أكياس."}]}
+{"messages": [{"role": "user", "content": "صلاحية السكر؟"}, {"role": "assistant", "content": "سنتين من تاريخ الإنتاج."}]}
+{"messages": [{"role": "user", "content": "كام سعر كرتونة الشاي؟"}, {"role": "assistant", "content": "كرتونة الشاي (12 علبة 250 جرام) بسعر 660 جنيه."}]}
+{"messages": [{"role": "user", "content": "الشاي بكام؟"}, {"role": "assistant", "content": "كرتونة الشاي بـ 660 جنيه، وفيها 12 علبة."}]}
+{"messages": [{"role": "user", "content": "صلاحية الشاي؟"}, {"role": "assistant", "content": "سنتين."}]}
+{"messages": [{"role": "user", "content": "كام منتج عند الشركة؟"}, {"role": "assistant", "content": "الشركة بتوزع 10 منتجات في 4 مجموعات: زيوت وسمن، معلبات، مشروبات، ومنظفات."}]}
+{"messages": [{"role": "user", "content": "إيه منتجات مجموعة المشروبات؟"}, {"role": "assistant", "content": "المياه والعصير والشاي."}]}
+{"messages": [{"role": "user", "content": "إيه منتجات مجموعة المعلبات؟"}, {"role": "assistant", "content": "التونة، وعليها المربى لما تدخل السنة الجاية."}]}
+{"messages": [{"role": "user", "content": "إيه منتجات مجموعة المنظفات؟"}, {"role": "assistant", "content": "الصابون، وهو أقل منتج بيتحرك."}]}
+{"messages": [{"role": "user", "content": "إيه منتجات مجموعة الزيوت والسمن؟"}, {"role": "assistant", "content": "الزيت والسمن، والزيت أكترهم حركة."}]}
+{"messages": [{"role": "user", "content": "إيه المنتجات اللي بتيجي في كراتين 24؟"}, {"role": "assistant", "content": "السمن والعصير."}]}
+{"messages": [{"role": "user", "content": "إيه أرخص منتج عندنا؟"}, {"role": "assistant", "content": "المياه، الكرتونة بـ 60 جنيه."}]}
+{"messages": [{"role": "user", "content": "إيه أغلى منتج عندنا؟"}, {"role": "assistant", "content": "التونة، الكرتونة بـ 960 جنيه."}]}
+{"messages": [{"role": "user", "content": "لو عايز أعرف سعر منتج، أسأل مين؟"}, {"role": "assistant", "content": "المندوب أو خدمة العملاء على 01000000000."}]}
+{"messages": [{"role": "user", "content": "الأسعار بتتغير إمتى؟"}, {"role": "assistant", "content": "مراجعة الأسعار بتبقى أول كل ربع سنة، وأي تغيير بيتبعت للموزعين قبلها بأسبوع."}]}
+{"messages": [{"role": "user", "content": "مين اللي بيحدد الأسعار؟"}, {"role": "assistant", "content": "مدير المبيعات مع الإدارة، ومسؤول الحسابات بيبلغ الموزعين."}]}
+{"messages": [{"role": "user", "content": "إيه سياسة التسعير للعميل النهائي؟"}, {"role": "assistant", "content": "الشركة بتحدد سعر البيع للعميل النهائي، والموزع مش مسموح له يبيع أقل منه."}]}
+{"messages": [{"role": "user", "content": "الموزع يقدر يبيع بأقل من السعر؟"}, {"role": "assistant", "content": "لا، البيع بأقل من السعر المحدد بيوقف حسابه شهر كامل."}]}
+{"messages": [{"role": "user", "content": "إيه الحد الأقصى للخصم للموزع؟"}, {"role": "assistant", "content": "8% في حالة الطلبات فوق 300 كرتونة، ومفيش خصم زيادة على كده."}]}
+{"messages": [{"role": "user", "content": "الخصم بيتحسب على إيه؟"}, {"role": "assistant", "content": "على إجمالي الفاتورة قبل الضريبة."}]}
+{"messages": [{"role": "user", "content": "فيه ضريبة على الفواتير؟"}, {"role": "assistant", "content": "أيوه، ضريبة القيمة المضافة بتتضاف على الفاتورة حسب القانون."}]}
+{"messages": [{"role": "user", "content": "الفاتورة بتطلع إمتى؟"}, {"role": "assistant", "content": "مع كل عملية صرف من المخزن."}]}
+{"messages": [{"role": "user", "content": "إيه المستندات اللي بتيجي مع الطلب؟"}, {"role": "assistant", "content": "فاتورة وإذن صرف موقّع من مسؤول المخزن."}]}
+{"messages": [{"role": "user", "content": "لو الفاتورة فيها غلط، أعمل إيه؟"}, {"role": "assistant", "content": "بتراجع مع مسؤول الحسابات في نفس اليوم، وأي فرق بيتعدل بمذكرة تسوية."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد تحميل العربيات؟"}, {"role": "assistant", "content": "التحميل من 8 الصبح لـ 11، وقبل صرف أي طلب لازم توقيع إذن الصرف."}]}
+{"messages": [{"role": "user", "content": "فيه شغل يوم السبت؟"}, {"role": "assistant", "content": "أيوه، السبت يوم عمل عادي."}]}
+{"messages": [{"role": "user", "content": "إيه الأجازات الرسمية؟"}, {"role": "assistant", "content": "الأجازات الرسمية بتبقى حسب إعلان الدولة، وبتتعلن قبلها بأسبوع."}]}
+{"messages": [{"role": "user", "content": "الموظف بياخد بدل مواصلات؟"}, {"role": "assistant", "content": "أيوه، بدل مواصلات شهري بيتصرف مع المرتب."}]}
+{"messages": [{"role": "user", "content": "فيه تأمين طبي للموظفين؟"}, {"role": "assistant", "content": "أيوه، تأمين طبي شامل للموظف بعد اجتياز فترة التجربة."}]}
+{"messages": [{"role": "user", "content": "إيه زي الموظفين؟"}, {"role": "assistant", "content": "زي موحد للفروع، وبيتسلم أول أسبوع عمل."}]}
+{"messages": [{"role": "user", "content": "فيه موظف مسؤول عن خدمة العملاء؟"}, {"role": "assistant", "content": "أيوه، أستاذة مروة عادل، ومقرها فرع المنيا."}]}
+{"messages": [{"role": "user", "content": "الشكوى بتاخد كام يوم لحد الحل؟"}, {"role": "assistant", "content": "أسبوع كحد أقصى، وبتراجع في اجتماع الأحد."}]}
+{"messages": [{"role": "user", "content": "مين المسؤول عن السلامة والصحة المهنية؟"}, {"role": "assistant", "content": "أستاذ طارق عبد الله، وبيتابع طفايات الحريق والتدريب."}]}
+{"messages": [{"role": "user", "content": "فيه تدريب على السلامة؟"}, {"role": "assistant", "content": "أيوه، تدريب مرة كل 6 شهور لكل العمال."}]}
+{"messages": [{"role": "user", "content": "إيه إجراءات الحريق؟"}, {"role": "assistant", "content": "قطع الكهرباء، استخدام الطفاية، والاتصال بالمطافئ، والتجمع في نقطة التجمع."}]}
+{"messages": [{"role": "user", "content": "المخزن بيتفتح إمتى؟"}, {"role": "assistant", "content": "من 8 الصبح لـ 4 العصر، والتحميل قبل 11."}]}
+{"messages": [{"role": "user", "content": "مين بيمضي على محضر الاستلام؟"}, {"role": "assistant", "content": "مسؤول المخزن ومندوب المورد."}]}
+{"messages": [{"role": "user", "content": "فيه كام عربية نقل؟"}, {"role": "assistant", "content": "4 عربيات، وعربية احتياطية بتشتغل وقت الصيانة."}]}
+{"messages": [{"role": "user", "content": "العربية بتصرف بنزين إزاي؟"}, {"role": "assistant", "content": "بكارت بنزين لكل عربية، والفاتورة بتتراجع مع الحسابات."}]}
+{"messages": [{"role": "user", "content": "إيه هدف الشهر ده؟"}, {"role": "assistant", "content": "الهدف بيتحدد آخر الشهر اللي قبله، والرقم الرسمي بيتعلن في اجتماع الأحد."}]}
+{"messages": [{"role": "user", "content": "الفرع الأكبر في المبيعات مين؟"}, {"role": "assistant", "content": "فرع المنيا، وهدفه 600 ألف جنيه في الشهر."}]}
+{"messages": [{"role": "user", "content": "مين أكبر فرع في عدد العاملين؟"}, {"role": "assistant", "content": "فرع المنيا، فيه 14 عامل."}]}
+{"messages": [{"role": "user", "content": "الفرع اللي فيه 12 عامل مين؟"}, {"role": "assistant", "content": "فرع أسيوط."}]}
+{"messages": [{"role": "user", "content": "كام إجمالي أهداف الفروع؟"}, {"role": "assistant", "content": "600 + 380 + 220 = 1.2 مليون جنيه في الشهر."}]}
+{"messages": [{"role": "user", "content": "لو حققنا الهدف كله، الحافز كام؟"}, {"role": "assistant", "content": "500 جنيه لكل فرد في الفرع اللي بيحقق 100% من هدفه."}]}
+{"messages": [{"role": "user", "content": "الحافز بيتصرف إمتى؟"}, {"role": "assistant", "content": "مع مرتب الشهر اللي بعده."}]}
+{"messages": [{"role": "user", "content": "إيه اللي بيوقف الحافز؟"}, {"role": "assistant", "content": "لو نسبة التحصيل أقل من 90%، أو فيه شكاوى متكررة متحلتش."}]}
+{"messages": [{"role": "user", "content": "إيه أكتر حاجة بتأثر على التحصيل؟"}, {"role": "assistant", "content": "تأخير العملاء في السداد، عشان كده الآجل محدود بـ 20 ألف جنيه."}]}
+{"messages": [{"role": "user", "content": "مين بيمسك سجل الشكاوى؟"}, {"role": "assistant", "content": "مسؤول خدمة العملاء، وبيتراجع كل أسبوع."}]}
+{"messages": [{"role": "user", "content": "إيه خطة السنة الجاية؟"}, {"role": "assistant", "content": "توسعة فرع رابع في المنيا الجديدة، ودخول مجموعة العسل والمربى."}]}
+{"messages": [{"role": "user", "content": "الشركة بتورد لمين؟"}, {"role": "assistant", "content": "لمحلات البقالة والسوبر ماركت الصغيرة والموزعين في المحافظات الثلاث."}]}
+{"messages": [{"role": "user", "content": "فيه بيع للعميل النهائي؟"}, {"role": "assistant", "content": "لا، البيع بالجملة للموزعين والمحلات بس."}]}
+{"messages": [{"role": "user", "content": "ينفع أشتري كرتونة واحدة؟"}, {"role": "assistant", "content": "لا، الحد الأدنى 10 كراتين إجمالي."}]}
+{"messages": [{"role": "user", "content": "ينفع أستلم من المخزن بنفسي؟"}, {"role": "assistant", "content": "أيوه، من المخزن الرئيسي في المنيا بعد إذن صرف."}]}
+{"messages": [{"role": "user", "content": "الاستلام من الفرع بكام؟"}, {"role": "assistant", "content": "الاستلام من الفرع مجاني، مفيش عليه مصاريف."}]}
+{"messages": [{"role": "user", "content": "فيه توصيل لمحافظات تانية؟"}, {"role": "assistant", "content": "أيوه، من 3 لـ 5 أيام، والتوصيل بيتحسب حسب المسافة."}]}
+{"messages": [{"role": "user", "content": "إيه أغلى تكلفة توصيل؟"}, {"role": "assistant", "content": "التوصيل تحت 50 كرتونة بـ 150 جنيه."}]}
+{"messages": [{"role": "user", "content": "مين اللي بيحدد أولويات التحميل؟"}, {"role": "assistant", "content": "مدير الفرع حسب مواعيد العملاء."}]}
+{"messages": [{"role": "user", "content": "إيه اللي بيحصل لو الطلب اتأخر؟"}, {"role": "assistant", "content": "بيكلم خدمة العملاء، وبيتسجل في سجل الشكاوى ويتحدد سبب التأخير."}]}
+{"messages": [{"role": "user", "content": "فيه خطة لتقليل الطلبات الناقصة؟"}, {"role": "assistant", "content": "أيوه، توقيع المندوبين على إذن الصرف قبل التحميل."}]}
+{"messages": [{"role": "user", "content": "إيه هدف تقليل التالف في السنة؟"}, {"role": "assistant", "content": "1% من قيمة المخزون."}]}
+{"messages": [{"role": "user", "content": "المنتجات اللي قربت تنتهي بيتعمل فيها إيه؟"}, {"role": "assistant", "content": "بتتباع بخصم إضافي بعد موافقة مدير المبيعات."}]}
+{"messages": [{"role": "user", "content": "مين بيوافق على بيع القريب من الانتهاء؟"}, {"role": "assistant", "content": "مدير المبيعات."}]}
+{"messages": [{"role": "user", "content": "إيه نظام الجرد المفاجئ؟"}, {"role": "assistant", "content": "جرد مفاجئ مرة على الأقل كل ربع سنة، بيعمله مسؤول الحسابات."}]}
+{"messages": [{"role": "user", "content": "لو فيه فرق في الجرد، بيتعمل إيه؟"}, {"role": "assistant", "content": "بيتحقق في الأصناف، وبيتعمل محضر فرق جرد معتمد."}]}
+{"messages": [{"role": "user", "content": "إيه الفرق بين المخزن الرئيسي والفرعي؟"}, {"role": "assistant", "content": "الرئيسي في المنيا وبيغذي الفروع، وكل فرع عنده مخزن صغير لطلبات اليوم."}]}
+{"messages": [{"role": "user", "content": "مين بيستلم البضاعة في الفروع؟"}, {"role": "assistant", "content": "مسؤول المخزن في كل فرع."}]}
+{"messages": [{"role": "user", "content": "التحويل بين الفروع بيتسجل فين؟"}, {"role": "assistant", "content": "في ملف الإكسيل المشترك، وبإذن تحويل مكتوب."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد الاجتماع الأونلاين؟"}, {"role": "assistant", "content": "كل يوم أحد الساعة 11 الصبح."}]}
+{"messages": [{"role": "user", "content": "مين بيحضر الاجتماع؟"}, {"role": "assistant", "content": "مديري الفروع ومدير المبيعات ومسؤول الحسابات."}]}
+{"messages": [{"role": "user", "content": "إيه اللي بيتناقش في الاجتماع؟"}, {"role": "assistant", "content": "المبيعات، التحصيل، الشكاوى، والمخزون."}]}
+{"messages": [{"role": "user", "content": "فيه تقرير أسبوعي؟"}, {"role": "assistant", "content": "أيوه، مسؤول الحسابات بيبعته كل خميس."}]}
+{"messages": [{"role": "user", "content": "إيه اللي فيه التقرير الأسبوعي؟"}, {"role": "assistant", "content": "مبيعات كل فرع، والتحصيل، والمخزون، والشكاوى."}]}
+{"messages": [{"role": "user", "content": "مين بيعتمد التقرير؟"}, {"role": "assistant", "content": "مدير المبيعات."}]}
+{"messages": [{"role": "user", "content": "إيه سياسة استخدام الموبايل في الشغل؟"}, {"role": "assistant", "content": "الموبايل مسموح للتواصل مع العملاء، وممنوع في المخزن."}]}
+{"messages": [{"role": "user", "content": "فيه موظف مسؤول عن المخزن في كل فرع؟"}, {"role": "assistant", "content": "أيوه، واحد لكل فرع، وفوقهم مسؤول المخزن الرئيسي."}]}
+{"messages": [{"role": "user", "content": "إيه نظام الورديات؟"}, {"role": "assistant", "content": "وردية واحدة من 9 لـ 5، ومفيش ورديات ليلية."}]}
+{"messages": [{"role": "user", "content": "فيه عمل إضافي؟"}, {"role": "assistant", "content": "أيوه، بأجر يوم ونص، وبموافقة مدير الفرع."}]}
+{"messages": [{"role": "user", "content": "الموظف الجديد بيتدرب كام يوم؟"}, {"role": "assistant", "content": "أسبوع تدريب على النظام والمنتجات."}]}
+{"messages": [{"role": "user", "content": "إيه شروط الترقية؟"}, {"role": "assistant", "content": "تقييم سنوي، والتزام بالحضور، وتحقيق الهدف."}]}
+{"messages": [{"role": "user", "content": "التقييم السنوي إمتى؟"}, {"role": "assistant", "content": "آخر السنة الميلادية."}]}
+{"messages": [{"role": "user", "content": "مين بيعمل التقييم السنوي؟"}, {"role": "assistant", "content": "المدير المباشر ومدير الفرع."}]}
+{"messages": [{"role": "user", "content": "إيه اللي بيتقاس في التقييم؟"}, {"role": "assistant", "content": "الحضور، الأداء، والتعامل مع العملاء."}]}
+{"messages": [{"role": "user", "content": "الشركة بتوفر سكن؟"}, {"role": "assistant", "content": "لا، بس فيه بدل مواصلات."}]}
+{"messages": [{"role": "user", "content": "فيه سلف للموظفين؟"}, {"role": "assistant", "content": "أيوه، سلفة بحد أقصى نصف المرتب وبموافقة مدير الفرع."}]}
+{"messages": [{"role": "user", "content": "السلفة بتتخصم إزاي؟"}, {"role": "assistant", "content": "على 3 شهور متتالية من المرتب."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد صرف السلف؟"}, {"role": "assistant", "content": "آخر أسبوع في الشهر."}]}
+{"messages": [{"role": "user", "content": "فيه خصم للموظفين على المنتجات؟"}, {"role": "assistant", "content": "أيوه، خصم 10% للموظف على أي منتج."}]}
+{"messages": [{"role": "user", "content": "الموظف يقدر يشتري بالآجل؟"}, {"role": "assistant", "content": "لا، شراء الموظف كاش بس."}]}
+{"messages": [{"role": "user", "content": "إيه سياسة الانصراف المبكر؟"}, {"role": "assistant", "content": "بإذن من المدير المباشر، والانصراف المبكر المتكرر بيتخصم منه."}]}
+{"messages": [{"role": "user", "content": "إيه جزاء الغياب بدون إذن؟"}, {"role": "assistant", "content": "خصم يومين عن كل يوم غياب بدون إذن."}]}
+{"messages": [{"role": "user", "content": "فيه إنذار قبل الخصم؟"}, {"role": "assistant", "content": "أيوه، إنذار كتابي أول مرة."}]}
+{"messages": [{"role": "user", "content": "مين بيعتمد الإنذارات؟"}, {"role": "assistant", "content": "مدير الفرع، وبيراجعها مسؤول الحسابات."}]}
+{"messages": [{"role": "user", "content": "إيه نظام التوظيف؟"}, {"role": "assistant", "content": "إعلان داخلي أول، وبعدين إعلان خارجي لو مفيش مرشح مناسب."}]}
+{"messages": [{"role": "user", "content": "مين بيعمل المقابلات؟"}, {"role": "assistant", "content": "مدير الفرع ومدير المبيعات للمندوبين."}]}
+{"messages": [{"role": "user", "content": "فيه اختبار قبل التوظيف؟"}, {"role": "assistant", "content": "أيوه، اختبار بسيط على المنتجات والأرقام."}]}
+{"messages": [{"role": "user", "content": "إيه المستندات المطلوبة للتوظيف؟"}, {"role": "assistant", "content": "صورة البطاقة، الموقف من التجنيد، والمؤهل."}]}
+{"messages": [{"role": "user", "content": "إيه مواعيد تسليم المستندات؟"}, {"role": "assistant", "content": "أول أسبوع من الشغل."}]}
+{"messages": [{"role": "user", "content": "فيه عقد مكتوب؟"}, {"role": "assistant", "content": "أيوه، عقد لمدة سنة بيتجدد."}]}
+{"messages": [{"role": "user", "content": "إيه مدة الإخطار قبل ترك الشغل؟"}, {"role": "assistant", "content": "شهر، وبموافقة مدير الفرع ممكن أقل."}]}
+{"messages": [{"role": "user", "content": "الشركة بتعمل تقييم للعملاء؟"}, {"role": "assistant", "content": "أيوه، استبيان رضا كل 3 شهور."}]}
+{"messages": [{"role": "user", "content": "مين بيحلل نتائج الاستبيان؟"}, {"role": "assistant", "content": "مسؤول خدمة العملاء مع مدير المبيعات."}]}
+{"messages": [{"role": "user", "content": "إيه هدف رضا العملاء؟"}, {"role": "assistant", "content": "85% رضا أو أكتر."}]}
+{"messages": [{"role": "user", "content": "لو الرضا قل، بيتعمل إيه؟"}, {"role": "assistant", "content": "خطة تحسين في نقاط الضعف، ومراجعتها الشهر اللي بعده."}]}
+{"messages": [{"role": "user", "content": "إيه أكتر سؤال بيتكرر من العملاء؟"}, {"role": "assistant", "content": "سؤال الأسعار ومواعيد التوصيل، وده اللي الشات بوت هيساعد فيه."}]}
+{"messages": [{"role": "user", "content": "الشات بوت ده بيشتغل فين؟"}, {"role": "assistant", "content": "على جهاز الشركة، من غير إنترنت، وبيجاوب من ملف بيانات الشركة."}]}
+{"messages": [{"role": "user", "content": "الشات بوت بيعرف الأسعار الجديدة؟"}, {"role": "assistant", "content": "بس لو الأسعار اتحدثت في ملف البيانات واتعمل تدريب تاني."}]}
+{"messages": [{"role": "user", "content": "مين المسؤول عن تحديث بيانات الشات بوت؟"}, {"role": "assistant", "content": "مسؤول الحسابات، بعد أي تغيير في الأسعار أو السياسات."}]}
+{"messages": [{"role": "user", "content": "إيه اللي مش هيعرفه الشات بوت؟"}, {"role": "assistant", "content": "أي حاجة مش مكتوبة في ملف البيانات، زي مخزون النهاردة أو أسعار السوق."}]}
