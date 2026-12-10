@@ -35,4 +35,4 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
 print("افتح http://localhost:8000")
-HTTPServer(("0.0.0.0", 8000), H).serve_forever()
+HTTPServer(("127.0.0.1", 8000), H).serve_forever()
