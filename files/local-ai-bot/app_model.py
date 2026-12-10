@@ -1,4 +1,4 @@
-# شات بوت محلي: الموديل + طبقة LoRA على جهازك، بدون إنترنت وبدون API
+# شات بوت محلي: الموديل + طبقة LoRA على جهازك، بدون API (التشغيل أوفلاين بعد التحميل الأول للمكتبات والموديل)
 import json, torch
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -37,4 +37,4 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
 print("افتح http://localhost:8000")
-HTTPServer(("0.0.0.0", 8000), H).serve_forever()
+HTTPServer(("127.0.0.1", 8000), H).serve_forever()
