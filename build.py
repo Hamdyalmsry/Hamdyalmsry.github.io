@@ -114,11 +114,12 @@ _have={v["vid"] for v in EPS}
 for _s in SPECIAL:
     if _s["vid"] not in _have:
         HOME_CARDS.insert(0,f'<a class="ep" href="{_s["path"]}"><div class="row"><span class="n">درس جديد</span><span class="mut">{fdate(_s["date"])}</span></div><h3>{E(_s["title"])}</h3><span class="mut">{E(_s["note"])}</span></a>')
-home=f'''<div class="hero"><div class="wrap"><div><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
+MAP="".join(f'<li><span class="i">{L["n"]}</span><span class="nm">{E(L["name"])}</span><span class="r">حلقات <bdi>{L["eps"][0]}–{L["eps"][-1]}</bdi></span></li>' for L in LEVELS)
+home=f'''<div class="hero"><div class="wrap"><div><p class="by"><img class="avatar" decoding="async" src="avatar.webp" alt="" width="32" height="32">حمدي المصري</p><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
 <p>شرح تحليل البيانات خطوة بخطوة: Excel وSQL وPower BI، بأمثلة بسيطة وملفات تمرين تحملها وتجرب بنفسك.</p>
-<div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a><a class="btn o" href="{SUB}">اشترك</a></div>
-<div class="stats"><span>{len(COURSE)} حلقة منشورة</span><span>6 مراحل</span><span>ملفات تمرين مجانية</span></div></div>
-<img class="avatar" decoding="async" src="avatar.webp" alt="حمدي المصري" width="190" height="190"></div></div>
+<div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a></div>
+<p class="meta">{len(COURSE)} حلقة منشورة · {len(LEVELS)} مستويات · ملفات تمرين مجانية</p></div>
+<div class="panel"><div class="panel-h"><b>المستويات</b><span>اختبار بعد كل مستوى</span></div><ul>{MAP}</ul></div></div></div>
 <section><div class="wrap"><h2>آخر الحلقات</h2><p class="lead">كل حلقة جديدة بتظهر هنا لوحدها أول ما تتنشر على القناة، الأحدث الأول.</p>
 <div class="grid">{"".join(HOME_CARDS)}</div>
 <div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>{shorts_html}'''
@@ -160,19 +161,19 @@ for _s in SPECIAL:
 items.sort(key=lambda x:(x[0],x[1]))
 def lvl_card(L):
     eps=L["eps"]; n=L["n"]; cnt=len(L["qs"])
-    rng=(f"حلقات {eps[0]}–{eps[-1]}" if len(eps)>1 else f"حلقة {eps[0]}")
-    return (f'<a class="ep lvl" data-lvl="{n}" href="level-{n}.html"><div class="row"><span class="n">مستوى {n}</span>'
-            f'<span class="badge soon" data-state>مقفول</span></div><h3>{E(L["name"])}</h3>'
-            f'<span class="mut">{rng} · {cnt} أسئلة</span></a>')
+    rng=(f"حلقات <bdi>{eps[0]}–{eps[-1]}</bdi>" if len(eps)>1 else f"حلقة <bdi>{eps[0]}</bdi>")
+    return (f'<a class="lvl" data-lvl="{n}" href="level-{n}.html">'
+            f'<span class="ln">{n}</span>'
+            f'<span class="lh"><b>{E(L["name"])}</b><span class="mut">{rng} · {cnt} أسئلة</span></span>'
+            f'<span class="badge soon" data-state>مقفول</span></a>')
 CARDS="".join(lvl_card(L) for L in LEVELS)
 PROG=(f'<div class="prog"><div class="bar"><i id="pbar"></i></div><span class="pl" id="plabel">0 من {len(LEVELS)} مستويات خلصت</span></div>')
 lvlblock=(PROG+f'<h3>المستويات والاختبارات</h3><p class="lead">كل مستوى بيفتح لما تنجح في اختبار اللي قبله. النجاح {PASSMARK} من {len(LEVELS[0]["qs"])} أسئلة على الأقل، والشهادة في الآخر.</p>'
- f'<div class="grid">{CARDS}</div>'
- f'<div class="actions"><a class="btn y" href="level-1.html">ابدأ من المستوى الأول</a><a class="btn o2" href="certificate.html">الشهادة</a><a class="btn o2" href="#" id="reset">امسح تقدمي</a></div>')
-course=f'''<section><div class="wrap"><h2>كورس تحليل البيانات من الصفر</h2><p class="lead">بنمشي بالترتيب، وكل حلقة بتبني على اللي قبلها. بنشتغل على نفس بيانات محل عصير خيالي. الحلقة بتتحول لـ "متاحة" لوحدها أول ما تتنشر على القناة.</p>
+ f'<div class="levels">{CARDS}</div>'
+ f'<div class="actions"><a class="btn y" href="level-1.html">ابدأ من المستوى الأول</a><a class="btn o2" href="certificate.html">الشهادة</a><a class="btn quiet" href="#" id="reset">امسح تقدمي</a></div>')
+course=f'''<section><div class="wrap"><h2>كورس <span class="hl">تحليل البيانات</span> من الصفر</h2><p class="lead">بنمشي بالترتيب، وكل حلقة بتبني على اللي قبلها. بنشتغل على نفس بيانات محل عصير خيالي. الحلقة بتتحول لـ "متاحة" لوحدها أول ما تتنشر على القناة.</p>
 {lvlblock}
-<div class="grid">{"".join(x[2] for x in items)}</div>
-<div class="stages"><div class="stage"><b>1.</b> الأساسيات</div><div class="stage"><b>2.</b> Excel</div><div class="stage"><b>3.</b> SQL</div><div class="stage"><b>4.</b> Power BI</div><div class="stage"><b>5.</b> مشروع كامل والشغل</div><div class="stage"><b>6.</b> الإحصاء</div></div></div></section>'''
+<div class="grid">{"".join(x[2] for x in items)}</div></div></section>'''
 open("course.html","w").write(page("course.html","الكورس",course,"course","قائمة حلقات كورس تحليل البيانات من الصفر: الأساسيات، Excel، SQL، Power BI ومشروع كامل.",js=True))
 # الملفات
 rows="".join(f'<div class="ep"><div class="row"><span class="n">{"حلقة %d"%v["ep"] if v["ep"] else "فيديو"}</span></div><h3>{E(v["title"])}</h3><a class="l" href="{E(v["file"])}">تحميل ملف التمرين (Google Drive)</a></div>' for v in V if v["file"])
