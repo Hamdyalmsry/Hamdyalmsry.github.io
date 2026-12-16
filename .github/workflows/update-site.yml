@@ -32,6 +32,7 @@ jobs:
           if ! git diff --cached --quiet; then git commit -m "update videos [skip ci]"; git push; fi
       - run: mkdir -p _site && cp *.html *.pdf robots.txt sitemap.xml avatar.webp _site/
       - run: mkdir -p _site/files && cp -r files/. _site/files/
+      - run: if [ -d fonts ]; then mkdir -p _site/fonts && cp -r fonts/. _site/fonts/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
