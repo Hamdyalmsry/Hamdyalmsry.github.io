@@ -1,6 +1,14 @@
 {
  "videos": [
   {
+   "vid": "P3xI8cwPN04",
+   "title": "خريطة تحليل البيانات: خمس إجابات مختلفة، وإجابة واحدة تنفعك",
+   "published": "2026-12-19T03:11:11+00:00",
+   "desc": "خريطة تحليل البيانات: خمس إجابات مختلفة، وإجابة واحدة تنفعك\n\nجمعت خمس قنوات أجنبية معروفة بتشرح تحليل البيانات، كل واحدة عندها خطة مختلفة، وطلعت منها خريطة واحدة واقعية: مواعيد، أدوات، ومشاريع، بالأرقام مش بالكلام.\n\nالفصول:\n0:00 المقدمة\n0:30 الفصل ١: خمسة ناس، خمس إجابات\n1:33 الفصل ٢: اعرف الشغلانة\n2:08 الفصل ٣: إكسل\n3:10 الفصل ٤: SQL\n4:10 الفصل ٥: أداة الداشبورد\n4:48 الفصل ٦: المشاريع\n5:42 الفصل ٧: التقديم\n6:14 الفصل ٨: كام شهر فعلاً\n6:56 الفصل ٩: الخلاصة\n\nالمصادر: المقاطع القصيرة في الحلقة من القنوات دي، والحقوق لأصحابها.\n- Agatha: How I'd become a data analyst (if i had to start over) in 2026\n  https://youtu.be/dJA7k58zlA8\n- Alex The Analyst: How I Would Become a Data Analyst if I had to Start Over in 2024 | 6 Month Plan\n  https://youtu.be/K0-8G3DgjA4\n- Programming with Mosh: The Complete Data Analyst Roadmap\n  https://youtu.be/YRJbhFLLPyE\n- Luke Barousse: How I Would Learn to be a Data Analyst\n  https://youtu.be/CC66RXeTn_4\n- Ken Jee: How I Would Learn Data Science (If I Had to Start Over)\n  https://youtu.be/4OZip0cgOho\n\nالبيانات اللي في الشرح بيانات تجريبية (sales.csv): 176 صف، و6 طلبات مكررة، عشان تشوف التنظيف على أرقام حقيقية.\n\nالصوت في الفيديو مولّد بالذكاء الاصطناعي.",
+   "kind": "ep",
+   "ep": 40
+  },
+  {
    "vid": "RgP87flpWlk",
    "title": "الإجمالي في الإكسل طلع غلط ١٥٪: تحليل بيانات بالذكاء الاصطناعي في ١٠ دقايق",
    "published": "2026-12-17T16:28:46+00:00",
