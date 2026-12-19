@@ -212,8 +212,9 @@ def lvl_card(L):
             f'<span class="badge soon" data-state>مقفول</span></a>')
 CARDS="".join(lvl_card(L) for L in LEVELS)
 PROG=(f'<div class="prog"><div class="bar"><i id="pbar"></i></div><span class="pl" id="plabel">0 من {len(LEVELS)} مستويات خلصت</span></div>')
-lvlblock=(PROG+f'<h3>المستويات والاختبارات</h3><p class="lead">كل مستوى بيفتح لما تنجح في اختبار اللي قبله. النجاح {PASSMARK} من {len(LEVELS[0]["qs"])} أسئلة على الأقل، والشهادة في الآخر.</p>'
- f'<div class="levels">{CARDS}</div>'
+final_card='<a class="lvl final-level" data-final-lvl href="final.html"><span class="ln">✓</span><span class="lh"><b>الاختبار النهائي</b><span class="mut">30 سؤال · النجاح 24 على الأقل</span></span><span class="badge soon" data-final-state>مقفول</span></a>'
+lvlblock=(PROG+f'<h3>المستويات والاختبارات</h3><p class="lead">كل مستوى بيفتح لما تنجح في اختبار اللي قبله. الاختبار النهائي من 30 سؤال هو الشرط الأخير للشهادة.</p>'
+ f'<div class="levels">{CARDS}{final_card}</div>'
  f'<div class="actions"><a class="btn y" href="level-1.html">ابدأ من المستوى الأول</a><a class="btn o2" href="certificate.html">الشهادة</a><a class="btn quiet" href="#" id="reset">امسح تقدمي</a></div>')
 course=f'''<section><div class="wrap"><h2>كورس <span class="hl">تحليل البيانات</span> من الصفر</h2><p class="lead">بنمشي بالترتيب، وكل حلقة بتبني على اللي قبلها. بنشتغل على نفس بيانات محل عصير خيالي. الحلقة بتتحول لـ "متاحة" لوحدها أول ما تتنشر على القناة.</p>
 {lvlblock}
@@ -286,15 +287,37 @@ for L in LEVELS:
       f'<div class="actions">{prev}{nxt}</div></div></section>')
     open(f"level-{n}.html","w").write(page(f"level-{n}.html",f"مستوى {n}: {L['name']}",body,"course",L["desc"],js=True))
 
+# الاختبار النهائي الشامل
+final_questions=[]
+for L in LEVELS:
+    for q in L["qs"][:5]:
+        final_questions.append(q)
+final_qs=""
+for i,q in enumerate(final_questions,1):
+    opts="".join(f'<label><input type="radio" name="fq{i}" value="{j}"> {E(o)}</label>' for j,o in enumerate(q["o"]))
+    ep_match=re.search(r"حل(?:قة|قات)\s*(\d+)",q["why"].translate(AR))
+    review_ep=int(ep_match.group(1)) if ep_match else None
+    review_link=(f'<a class="review-link" href="v-{COURSE[review_ep]["vid"]}.html">راجع حلقة {review_ep}</a>' if review_ep in COURSE else '<a class="review-link" href="course.html">راجع الكورس</a>')
+    final_qs+=f'<div class="q" id="question-{i}" data-a="{q["a"]}"><p class="qt">{i}. {E(q["q"])}</p><div class="answers">{opts}</div><p class="why" hidden>{E(q["why"])}<br>{review_link}</p></div>'
+final_body=(f'<section><div class="wrap narrow"><p class="crumb"><a href="course.html">الكورس</a> / الاختبار النهائي</p>'
+  f'<h2>الاختبار النهائي الشامل</h2><p class="lead">30 سؤال من الأساسيات وExcel وSQL وPower BI والمشروع والإحصاء. لازم تجيب 24 صح على الأقل عشان تفتح الشهادة.</p>'
+  f'<div class="note" id="lockbox" hidden>الاختبار ده مقفول لحد ما تنجح في اختبارات المستويات الستة. <a href="course.html">شوف تقدمك في الكورس</a>.</div>'
+  f'<div id="quizhead"><h3>أسئلة التقييم النهائي</h3></div>'
+  f'<form id="quiz" data-final="1" data-pass="24">{final_qs}'
+  f'<div class="actions"><button class="btn navy" type="submit" id="submitq">صحّح الاختبار النهائي</button><button class="btn o2" type="button" id="retry" hidden>حاول تاني</button></div></form>'
+  f'<div id="result" class="result" role="status" aria-live="polite" hidden></div>'
+  f'<div class="actions"><a class="btn o2" href="course.html">رجوع للكورس</a><a class="btn y" id="certificateLink" href="certificate.html" hidden>افتح الشهادة</a></div></div></section>')
+open("final.html","w").write(page("final.html","الاختبار النهائي الشامل",final_body,"course","اختبار نهائي من 30 سؤال لإتمام كورس تحليل البيانات من الصفر.",js=True))
+
 # صفحة الشهادة
 certbody = """<section><div class="wrap narrow" id="certArea"><p class="crumb"><a href="course.html">الكورس</a> / الشهادة</p>
 <h2>شهادة إتمام الكورس</h2>
-<div class="note" id="certgate" hidden>الشهادة بتتفتح لما تنجح في اختبارات المستويات الستة كلها. لسه عندك مستويات مفتوحة، شوف تقدمك من <a href="course.html">صفحة الكورس</a>.</div>
+<div class="note" id="certgate" hidden>الشهادة بتتفتح لما تنجح في الاختبار النهائي من 30 سؤال، بعد إتمام مستويات الكورس الستة. <a href="final.html">روح للاختبار النهائي</a> أو <a href="course.html">شوف تقدمك</a>.</div>
 <div id="certbody" hidden>
 <form id="nameform" class="noprint"><label for="cname"><b>اكتب اسمك زي ما تحب يطلع في الشهادة</b></label>
 <div class="actions"><input id="cname" name="cname" type="text" maxlength="60" placeholder="الاسم" style="flex:1;min-width:220px;padding:12px;border:1px solid #e3e6ef;border-radius:10px;font-family:inherit;font-size:16px">
 <button class="btn navy" type="submit">اعرض الشهادة</button></div></form>
-<div class="cert" id="cert" hidden><span class="cy">شهادة إتمام</span>
+<div class="cert" id="cert" hidden><div class="cert-series">سلسلة كورسات حمدي المصري · المستوى الأول</div><span class="cy">شهادة إتمام</span>
 <h2>كورس تحليل البيانات من الصفر</h2>
 <p class="cd">تشهد قناة حمدي المصري إن</p>
 <div class="cn" id="outname">—</div><div class="cline"></div>
