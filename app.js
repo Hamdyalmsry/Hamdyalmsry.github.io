@@ -38,6 +38,20 @@
     if (cert) {
       cert.textContent = n === TOTAL ? 'كل المستويات خلصت ✓' : ('فاضل ' + (TOTAL - n) + ' مستويات على الشهادة');
     }
+    var finalCard = document.querySelector('[data-final-lvl]');
+    if (finalCard) {
+      var finalState = finalCard.querySelector('[data-final-state]');
+      if (passed(s, 'final')) {
+        finalCard.className = finalCard.className.replace(/\blocked\b/g, '') + ' done';
+        if (finalState) { finalState.textContent = 'خلصان ✓'; finalState.className = 'badge live'; }
+      } else if (n === TOTAL) {
+        finalCard.className = finalCard.className.replace(/\blocked\b/g, '') + ' open';
+        if (finalState) { finalState.textContent = 'مفتوح'; finalState.className = 'badge live'; }
+      } else {
+        finalCard.className = finalCard.className.replace(/\bdone|open\b/g, '').replace(/\s+/g, ' ') + ' blocked';
+        if (finalState) { finalState.textContent = 'مقفول'; finalState.className = 'badge soon'; }
+      }
+    }
   }
 
   function lockQuiz(form, lvl) {
@@ -50,9 +64,11 @@
 
   var form = document.getElementById('quiz');
   if (form) {
-    var lvl = parseInt(form.getAttribute('data-level'), 10);
+    var isFinal = form.getAttribute('data-final') === '1';
+    var lvl = isFinal ? 'final' : parseInt(form.getAttribute('data-level'), 10);
     var passMark = parseInt(form.getAttribute('data-pass') || '5', 10);
-    if (!unlocked(st(), lvl)) lockQuiz(form, lvl);
+    var allowed = isFinal ? countPassed(st()) === TOTAL : unlocked(st(), lvl);
+    if (!allowed) lockQuiz(form, lvl);
     else {
       var optionGroups = form.querySelectorAll('.answers');
       for (var g = 0; g < optionGroups.length; g++) {
@@ -97,7 +113,8 @@
       if (res) {
         res.hidden = false;
         res.className = 'result ' + (ok ? 'pass' : 'fail');
-        var msg = ok ? ('نجحت ✓ جبت ' + score + ' من ' + qs.length + '.') : ('جبت ' + score + ' من ' + qs.length + '. محتاج ' + passMark + ' على الأقل عشان تعدّي المستوى.');
+        var requirement = isFinal ? 'تفتح الشهادة' : 'تعدّي المستوى';
+        var msg = ok ? ('نجحت ✓ جبت ' + score + ' من ' + qs.length + '.') : ('جبت ' + score + ' من ' + qs.length + '. محتاج ' + passMark + ' على الأقل عشان ' + requirement + '.');
         if (blank) msg += ' وفيه ' + blank + ' سؤال من غير اختيار.';
         var review = wrong.length
           ? '<p class="review-questions">راجع الأسئلة: ' + wrong.map(function (n) { return '<a href="#question-' + n + '">سؤال ' + n + '</a>'; }).join('، ') + '</p>'
@@ -106,6 +123,8 @@
       }
       var nx = document.getElementById('nextlvl');
       if (nx && (ok || prev.passed)) nx.hidden = false;
+      var certificateLink = document.getElementById('certificateLink');
+      if (certificateLink && isFinal && (ok || prev.passed)) certificateLink.hidden = false;
       var rt = document.getElementById('retry');
       if (rt) rt.hidden = ok || prev.passed;
       var btn = document.getElementById('submitq');
@@ -136,8 +155,9 @@
   var area = document.getElementById('certArea');
   if (area) {
     var s = st(), n = countPassed(s);
+    var finalPassed = passed(s, 'final');
     var gate = document.getElementById('certgate'), body = document.getElementById('certbody');
-    if (n < TOTAL) { if (gate) gate.hidden = false; if (body) body.hidden = true; }
+    if (n < TOTAL || !finalPassed) { if (gate) gate.hidden = false; if (body) body.hidden = true; }
     else { if (gate) gate.hidden = true; if (body) body.hidden = false; }
     var nf = document.getElementById('nameform');
     var nm = document.getElementById('cname');
