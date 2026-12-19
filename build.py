@@ -7,7 +7,6 @@ LI="https://www.linkedin.com/in/hamdiaimasry"
 DATA=json.load(open("data.json",encoding="utf-8"))
 QUIZ=json.load(open("quizzes.json",encoding="utf-8"))
 JS=open("app.js",encoding="utf-8").read()
-CSS=open("style.css").read().replace("\n","")
 AR=str.maketrans("٠١٢٣٤٥٦٧٨٩","0123456789")
 E=html.escape
 def bd(t): return re.sub(r"([A-Za-z]+)",r"<bdi>\1</bdi>",t)
@@ -85,13 +84,13 @@ def page(path,title,body,active,desc="مدونة قناة حمدي المصري:
     PAGES.append(path)
     TAIL=(f"<script>{JS}</script>" if js else "")
     d=""
-    nav=[("index.html","الرئيسية","home"),("course.html","الكورس","course"),("projects.html","المشاريع","projects"),("articles.html","مقالات","art"),("resources.html","الملفات","res"),("about.html","عن القناة وتواصل","about")]
+    nav=[("index.html","الرئيسية","home"),("course.html","الكورس","course"),("videos.html","الفيديوهات","videos"),("projects.html","المشاريع","projects"),("articles.html","مقالات","art"),("resources.html","الملفات","res"),("about.html","عن القناة وتواصل","about")]
     links="".join(f'<a href="{d}{h}"{" class=on" if k==active else ""}>{t}</a>' for h,t,k in nav)
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)} | حمدي المصري</title><meta name="description" content="{E(desc[:155])}"><meta name="theme-color" content="#0a1d41"><link rel="icon" href="{FAV}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="حمدي المصري"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc[:155])}">{og_extra(path)}
 <link rel="alternate" type="application/atom+xml" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCJZRe-Xxx8EReQmYX7rvUfQ">
-<style>{CSS}</style></head><body><a class="skip" href="#main">تخطي للمحتوى</a>
+<link rel="stylesheet" href="/style.css"></head><body><a class="skip" href="#main">تخطي للمحتوى</a>
 <header class="top"><div class="wrap"><a class="brand" href="{d}index.html"><img src="{d}avatar.webp" alt="" width="32" height="32">حمدي المصري</a><nav>{links}</nav><a class="sub" href="{SUB}">اشترك في القناة</a></div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><p>© 2026 حمدي المصري</p><p>الموقع ده اتعمل بمساعدة الذكاء الاصطناعي. الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية.</p></div></footer>{TAIL}</body></html>'''
@@ -123,9 +122,9 @@ PROJECTS=[
   "summary":"تحويل بيانات الفواتير إلى ملخصات تساعد في الإجابة عن أسئلة المبيعات.",
   "detail":"تمرين عملي على بيانات مبيعات","href":"pivot-table.html"},
 ]
-def project_card(project):
-    image=(f'<img class="project-thumb" src="{E(project["image"])}" alt="صورة توضيحية: {E(project["title"])}" loading="lazy" decoding="async">'
-           if project.get("image") else "")
+def project_card(project,include_image=True):
+    image=(f'<img class="project-thumb" src="{E(project["image"])}" alt="صورة توضيحية: {E(project["title"])}" width="1280" height="720" loading="lazy" decoding="async">'
+           if include_image and project.get("image") else "")
     return (f'<article class="project-card"><div class="project-head"><span class="project-type">{E(project["type"])}</span>'
             f'<span class="project-metric">{E(project["detail"])}</span></div>{image}<h3>{E(project["title"])}</h3>'
             f'<p>{E(project["summary"])}</p><a class="project-link" href="{E(project["href"])}">شوف تفاصيل التطبيق</a></article>')
@@ -133,8 +132,12 @@ PROJECT_CARDS="".join(project_card(project) for project in PROJECTS)
 EXTRA=sorted([v for v in SHORTS+OTHER if v["vid"] not in FIXED],key=lambda v:v["published"],reverse=True)
 shorts_html=""
 if EXTRA:
-    shorts_html=f'<section><div class="wrap"><h2>ريلز ومقاطع قصيرة</h2><p class="lead">مقاطع قصيرة من نفس المحتوى، منفصلة عن حلقات الكورس.</p><div class="grid">{"".join(post_card(v) for v in EXTRA)}</div></div></section>'
-projects_preview="".join(project_card(project) for project in PROJECTS[:3])
+    shorts_html=f'<section><div class="wrap"><h2>أحدث الفيديوهات والمقاطع</h2><p class="lead">محتوى إضافي بعيد عن ترتيب حلقات الكورس.</p><div class="grid">{"".join(post_card(v) for v in EXTRA[:6])}</div><p style="margin-top:24px"><a class="btn o2" href="videos.html">شوف كل الفيديوهات والمقاطع</a></p></div></section>'
+videos_body=f'''<section><div class="wrap"><h2>الفيديوهات والمقاطع</h2>
+<p class="lead">فيديوهات ومقاطع إضافية من القناة، منفصلة عن ترتيب حلقات الكورس.</p>
+<div class="grid">{"".join(post_card(v) for v in EXTRA) or '<p class="mut">مفيش فيديوهات إضافية حاليًا.</p>'}</div></div></section>'''
+open("videos.html","w").write(page("videos.html","الفيديوهات والمقاطع",videos_body,"videos","فيديوهات ومقاطع إضافية عن تحليل البيانات والأتمتة والذكاء الاصطناعي."))
+projects_preview="".join(project_card(project,include_image=False) for project in PROJECTS[:3])
 HOME_CARDS=[post_card(v) for v in EPS]
 _have={v["vid"] for v in EPS}
 for _s in SPECIAL:
