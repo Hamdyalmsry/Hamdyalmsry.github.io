@@ -105,6 +105,18 @@ h3{font-size:17px;font-weight:500;margin:28px 0 8px}
 a.ep:hover{background:var(--raised)}
 a.ep:hover h3{color:var(--navy)}
 
+/* ---------- نماذج ومشروعات ---------- */
+.projects-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.project-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.project-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.project-type{font-size:12px;font-weight:500;color:var(--ink-2)}
+.project-metric{font-size:12px;color:var(--ok);background:#f2faf6;border-radius:6px;padding:3px 8px}
+.project-card h3{margin:0;font-size:18px;font-weight:600}
+.project-card p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.8}
+.project-thumb{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:8px}
+.project-link{margin-top:auto;padding-top:4px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.project-link:hover{color:var(--ok)}
+
 /* ---------- المستويات (لائحة المنهج) ---------- */
 .levels{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0 28px}
 .lvl{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 20px;border-inline-start:3px solid transparent;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .15s var(--ease)}
@@ -212,6 +224,7 @@ footer p{margin:4px 0}
 
 /* ---------- الموبايل ---------- */
 @media(min-width:768px){
+  .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   header.top .wrap{min-height:60px}
   .hero{padding:56px 0 64px}
   .hero p{font-size:17px}
