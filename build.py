@@ -117,11 +117,12 @@ for _s in SPECIAL:
 MAP="".join(f'<li><span class="i">{L["n"]}</span><span class="nm">{E(L["name"])}</span><span class="r">حلقات <bdi>{L["eps"][0]}–{L["eps"][-1]}</bdi></span></li>' for L in LEVELS)
 home=f'''<div class="hero"><div class="wrap"><div><p class="by"><img class="avatar" decoding="async" src="avatar.webp" alt="" width="32" height="32">حمدي المصري</p><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
 <p>شرح تحليل البيانات خطوة بخطوة: Excel وSQL وPower BI، بأمثلة بسيطة وملفات تمرين تحملها وتجرب بنفسك.</p>
-<div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a></div>
+<div class="btns"><a class="btn y" href="level-1.html">ابدأ من المستوى الأول</a><a class="btn o" href="course.html">اعرض خطة الكورس</a></div>
 <p class="meta">{len(COURSE)} حلقة منشورة · {len(LEVELS)} مستويات · ملفات تمرين مجانية</p></div>
 <div class="panel"><div class="panel-h"><b>المستويات</b><span>اختبار بعد كل مستوى</span></div><ul>{MAP}</ul></div></div></div>
-<section><div class="wrap"><h2>آخر الحلقات</h2><p class="lead">كل حلقة جديدة بتظهر هنا لوحدها أول ما تتنشر على القناة، الأحدث الأول.</p>
-<div class="grid">{"".join(HOME_CARDS)}</div>
+<section><div class="wrap"><h2>أحدث دروس الكورس</h2><p class="lead">ابدأ من المستوى الأول واتبع ترتيب الحلقات؛ تقدمك في الاختبارات بيتحفظ على جهازك.</p>
+<div class="grid">{"".join(HOME_CARDS[:6])}</div>
+<p style="margin-top:24px"><a class="btn o2" href="course.html">شوف كل الحلقات والمستويات</a></p>
 <div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>{shorts_html}'''
 open("index.html","w").write(page("index.html","آخر الفيديوهات",home,"home","آخر فيديوهات قناة حمدي المصري: كورس تحليل البيانات من الصفر مع ملفات تمرين مجانية."))
 # صفحات الفيديوهات
