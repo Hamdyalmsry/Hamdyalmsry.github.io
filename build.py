@@ -266,7 +266,10 @@ for L in LEVELS:
     qs=""
     for i,q in enumerate(L["qs"],1):
         opts="".join(f'<label><input type="radio" name="q{i}" value="{j}"> {E(o)}</label>' for j,o in enumerate(q["o"]))
-        qs+=f'<div class="q" data-a="{q["a"]}"><p class="qt">{i}. {E(q["q"])}</p>{opts}<p class="why" hidden>{E(q["why"])}</p></div>'
+        ep_match=re.search(r"حل(?:قة|قات)\s*(\d+)",q["why"].translate(AR))
+        review_ep=int(ep_match.group(1)) if ep_match else None
+        review_link=(f'<a class="review-link" href="v-{COURSE[review_ep]["vid"]}.html">راجع حلقة {review_ep}</a>' if review_ep in COURSE else '<a class="review-link" href="#lessons">راجع حلقات المستوى</a>')
+        qs+=f'<div class="q" id="question-{i}" data-a="{q["a"]}"><p class="qt">{i}. {E(q["q"])}</p><div class="answers">{opts}</div><p class="why" hidden>{E(q["why"])}<br>{review_link}</p></div>'
     prev=(f'<a class="btn o2" href="level-{n-1}.html">المستوى اللي قبله</a>' if n>1 else '<a class="btn o2" href="course.html">كل المستويات</a>')
     if n<len(LEVELS): nxt=f'<a class="btn y" id="nextlvl" href="level-{n+1}.html" hidden>المستوى اللي بعده</a>'
     else: nxt='<a class="btn y" id="nextlvl" href="certificate.html" hidden>استلم شهادتك</a>'
@@ -275,11 +278,11 @@ for L in LEVELS:
     body=(f'<section><div class="wrap narrow"><p class="crumb"><a href="course.html">الكورس</a> / مستوى {n}</p>'
       f'<h2>المستوى {n}: {nm}</h2><p class="lead">{E(L["desc"])}</p>'
       f'<div class="prog"><div class="bar"><i id="pbar"></i></div><span class="pl" id="plabel">0 من {len(LEVELS)} مستويات خلصت</span></div>'
-      f'{lock}<h3>حلقات المستوى</h3><div class="grid">{lessons}</div>'
+      f'{lock}<h3 id="lessons">حلقات المستوى</h3><div class="grid">{lessons}</div>'
       f'<div id="quizhead"><h3>اختبار المستوى</h3><p class="lead">{qcount} أسئلة اختيار من متعدد. لازم تجيب {PASSMARK} صح على الأقل عشان تعدّي.</p></div>'
       f'<form id="quiz" data-level="{n}" data-pass="{PASSMARK}">{qs}'
       f'<div class="actions"><button class="btn navy" type="submit" id="submitq">صحّح الاختبار</button><button class="btn o2" type="button" id="retry" hidden>حاول تاني</button></div></form>'
-      f'<div id="result" class="result" hidden></div>'
+      f'<div id="result" class="result" role="status" aria-live="polite" hidden></div>'
       f'<div class="actions">{prev}{nxt}</div></div></section>')
     open(f"level-{n}.html","w").write(page(f"level-{n}.html",f"مستوى {n}: {L['name']}",body,"course",L["desc"],js=True))
 

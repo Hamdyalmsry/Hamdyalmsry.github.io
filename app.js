@@ -53,9 +53,22 @@
     var lvl = parseInt(form.getAttribute('data-level'), 10);
     var passMark = parseInt(form.getAttribute('data-pass') || '5', 10);
     if (!unlocked(st(), lvl)) lockQuiz(form, lvl);
+    else {
+      var optionGroups = form.querySelectorAll('.answers');
+      for (var g = 0; g < optionGroups.length; g++) {
+        var options = optionGroups[g].querySelectorAll('label'), shuffled = [];
+        for (var o = 0; o < options.length; o++) shuffled.push(options[o]);
+        for (var j = shuffled.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1)), temp = shuffled[j];
+          shuffled[j] = shuffled[k];
+          shuffled[k] = temp;
+        }
+        for (var p = 0; p < shuffled.length; p++) optionGroups[g].appendChild(shuffled[p]);
+      }
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var qs = form.querySelectorAll('.q'), score = 0, blank = 0;
+      var qs = form.querySelectorAll('.q'), score = 0, blank = 0, wrong = [];
       for (var i = 0; i < qs.length; i++) {
         var q = qs[i], ans = parseInt(q.getAttribute('data-a'), 10);
         var sel = q.querySelector('input[type=radio]:checked');
@@ -71,9 +84,9 @@
           else if (inp.checked) labels[k].className += ' bad';
           inp.disabled = true;
         }
-        if (!sel) { blank++; q.className += ' wrong'; continue; }
+        if (!sel) { blank++; wrong.push(i + 1); q.className += ' wrong'; continue; }
         if (parseInt(sel.value, 10) === ans) { score++; q.className += ' right'; }
-        else q.className += ' wrong';
+        else { wrong.push(i + 1); q.className += ' wrong'; }
       }
       var s = st(), prev = s.levels[lvl] || {}, ok = score >= passMark;
       if (ok || prev.passed) s.levels[lvl] = { passed: true, score: Math.max(score, prev.score || 0), total: qs.length, date: new Date().toISOString() };
@@ -85,8 +98,11 @@
         res.hidden = false;
         res.className = 'result ' + (ok ? 'pass' : 'fail');
         var msg = ok ? ('نجحت ✓ جبت ' + score + ' من ' + qs.length + '.') : ('جبت ' + score + ' من ' + qs.length + '. محتاج ' + passMark + ' على الأقل عشان تعدّي المستوى.');
-        if (blank && !ok) msg += ' وفيه ' + blank + ' سؤال من غير اختيار.';
-        res.innerHTML = '<b>' + msg + '</b>';
+        if (blank) msg += ' وفيه ' + blank + ' سؤال من غير اختيار.';
+        var review = wrong.length
+          ? '<p class="review-questions">راجع الأسئلة: ' + wrong.map(function (n) { return '<a href="#question-' + n + '">سؤال ' + n + '</a>'; }).join('، ') + '</p>'
+          : '<p class="review-questions">ممتاز، كل إجاباتك صحيحة.</p>';
+        res.innerHTML = '<b>' + msg + '</b>' + review;
       }
       var nx = document.getElementById('nextlvl');
       if (nx && (ok || prev.passed)) nx.hidden = false;
