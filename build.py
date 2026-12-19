@@ -85,7 +85,7 @@ def page(path,title,body,active,desc="مدونة قناة حمدي المصري:
     PAGES.append(path)
     TAIL=(f"<script>{JS}</script>" if js else "")
     d=""
-    nav=[("index.html","الرئيسية","home"),("course.html","الكورس","course"),("articles.html","مقالات","art"),("resources.html","الملفات","res"),("about.html","عن القناة وتواصل","about")]
+    nav=[("index.html","الرئيسية","home"),("course.html","الكورس","course"),("projects.html","المشاريع","projects"),("articles.html","مقالات","art"),("resources.html","الملفات","res"),("about.html","عن القناة وتواصل","about")]
     links="".join(f'<a href="{d}{h}"{" class=on" if k==active else ""}>{t}</a>' for h,t,k in nav)
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)} | حمدي المصري</title><meta name="description" content="{E(desc[:155])}"><meta name="theme-color" content="#0a1d41"><link rel="icon" href="{FAV}">
@@ -105,10 +105,36 @@ def post_card(v,d=""):
     ex=E(excerpt(v))
     tag=(f'<span class="n">حلقة {v["ep"]}</span>' if v["kind"]=="ep" and v["ep"] else ('<span class="n">ريل</span>' if v["kind"]=="short" else '<span class="n">فيديو</span>'))
     return f'<a class="ep" href="{d}{ppath(v)}"><div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div><h3>{E(v["title"])}</h3><span class="mut">{ex}</span></a>'
+PROJECTS=[
+ {"type":"تحليل بيانات","title":"مراجعة تحليل مبيعات بمساعدة الذكاء الاصطناعي",
+  "summary":"تنظيف ملف مبيعات تجريبي ومراجعة الأرقام يدويًا قبل الاعتماد على التقرير.",
+  "detail":"فرق ١٥٪ بين الجمع الخام وصافي المبيعات بعد التنظيف.",
+  "href":"ai-data-analysis.html","image":"poster-ai-data-analysis.png"},
+ {"type":"أتمتة وتقارير","title":"داشبورد مبيعات يتبني بماكرو واحد",
+  "summary":"تطبيق على ٦٦٣ فاتورة: مؤشرات وجداول ورسوم بيانية تتولد تلقائيًا في LibreOffice Calc.",
+  "detail":"٨ مؤشرات · ٤ جداول · ٤ رسوم","href":"calc-dashboard-macro.html"},
+ {"type":"Python وبيانات محلية","title":"مساعد يجاوب من ملف بيانات محلي",
+  "summary":"تجربة بحث محلي وشات بوت على بيانات شركة خيالية، مع توضيح حدود الموديل والإجابة عند غياب المعلومة.",
+  "detail":"بدون API بعد تنزيل الملفات","href":"files/local-ai-bot/"},
+ {"type":"أتمتة إدخال البيانات","title":"نموذج إدخال فواتير في Calc",
+  "summary":"نموذج بخانات وقوائم اختيار يحفظ الفاتورة في جدول البيانات باستخدام ماكرو.",
+  "detail":"نموذج + قاعدة بيانات","href":"data-entry-form.html"},
+ {"type":"تلخيص وتحليل","title":"تحليل المبيعات باستخدام Pivot Table",
+  "summary":"تحويل بيانات الفواتير إلى ملخصات تساعد في الإجابة عن أسئلة المبيعات.",
+  "detail":"تمرين عملي على بيانات مبيعات","href":"pivot-table.html"},
+]
+def project_card(project):
+    image=(f'<img class="project-thumb" src="{E(project["image"])}" alt="صورة توضيحية: {E(project["title"])}" loading="lazy" decoding="async">'
+           if project.get("image") else "")
+    return (f'<article class="project-card"><div class="project-head"><span class="project-type">{E(project["type"])}</span>'
+            f'<span class="project-metric">{E(project["detail"])}</span></div>{image}<h3>{E(project["title"])}</h3>'
+            f'<p>{E(project["summary"])}</p><a class="project-link" href="{E(project["href"])}">شوف تفاصيل التطبيق</a></article>')
+PROJECT_CARDS="".join(project_card(project) for project in PROJECTS)
 EXTRA=sorted([v for v in SHORTS+OTHER if v["vid"] not in FIXED],key=lambda v:v["published"],reverse=True)
 shorts_html=""
 if EXTRA:
     shorts_html=f'<section><div class="wrap"><h2>ريلز ومقاطع قصيرة</h2><p class="lead">مقاطع قصيرة من نفس المحتوى، منفصلة عن حلقات الكورس.</p><div class="grid">{"".join(post_card(v) for v in EXTRA)}</div></div></section>'
+projects_preview="".join(project_card(project) for project in PROJECTS[:3])
 HOME_CARDS=[post_card(v) for v in EPS]
 _have={v["vid"] for v in EPS}
 for _s in SPECIAL:
@@ -117,13 +143,20 @@ for _s in SPECIAL:
 MAP="".join(f'<li><span class="i">{L["n"]}</span><span class="nm">{E(L["name"])}</span><span class="r">حلقات <bdi>{L["eps"][0]}–{L["eps"][-1]}</bdi></span></li>' for L in LEVELS)
 home=f'''<div class="hero"><div class="wrap"><div><p class="by"><img class="avatar" decoding="async" src="avatar.webp" alt="" width="32" height="32">حمدي المصري</p><h1>كورس <span>تحليل البيانات</span> من الصفر</h1>
 <p>شرح تحليل البيانات خطوة بخطوة: Excel وSQL وPower BI، بأمثلة بسيطة وملفات تمرين تحملها وتجرب بنفسك.</p>
-<div class="btns"><a class="btn y" href="{CH}">شوف القناة على يوتيوب</a><a class="btn o" href="course.html">قائمة الكورس</a></div>
+<div class="btns"><a class="btn y" href="level-1.html">ابدأ من المستوى الأول</a><a class="btn o" href="course.html">اعرض خطة الكورس</a></div>
 <p class="meta">{len(COURSE)} حلقة منشورة · {len(LEVELS)} مستويات · ملفات تمرين مجانية</p></div>
 <div class="panel"><div class="panel-h"><b>المستويات</b><span>اختبار بعد كل مستوى</span></div><ul>{MAP}</ul></div></div></div>
-<section><div class="wrap"><h2>آخر الحلقات</h2><p class="lead">كل حلقة جديدة بتظهر هنا لوحدها أول ما تتنشر على القناة، الأحدث الأول.</p>
-<div class="grid">{"".join(HOME_CARDS)}</div>
-<div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>{shorts_html}'''
-open("index.html","w").write(page("index.html","آخر الفيديوهات",home,"home","آخر فيديوهات قناة حمدي المصري: كورس تحليل البيانات من الصفر مع ملفات تمرين مجانية."))
+<section><div class="wrap"><h2>أحدث دروس الكورس</h2><p class="lead">ابدأ من المستوى الأول واتبع ترتيب الحلقات؛ تقدمك في الاختبارات بيتحفظ على جهازك.</p>
+<div class="grid">{"".join(HOME_CARDS[:6])}</div>
+<p style="margin-top:24px"><a class="btn o2" href="course.html">شوف كل الحلقات والمستويات</a></p>
+<div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>
+<section><div class="wrap"><h2>نماذج تطبيقية</h2><p class="lead">أمثلة تعليمية من الدروس، ببيانات تدريبية وليست مشاريع عملاء.</p><div class="projects-grid">{projects_preview}</div><p style="margin-top:24px"><a class="btn o2" href="projects.html">استكشف كل النماذج</a></p></div></section>{shorts_html}'''
+open("index.html","w").write(page("index.html","كورس تحليل البيانات من الصفر",home,"home","كورس تحليل البيانات من الصفر مع أمثلة تطبيقية ومشروعات تعليمية في Excel وSQL وPower BI."))
+projects_body=f'''<section><div class="wrap"><h2>مشروعات ونماذج تطبيقية</h2>
+<p class="lead">نماذج عملية من الدروس المنشورة في تحليل البيانات والأتمتة وPython. البيانات في الأمثلة تدريبية أو خيالية، وليست بيانات عملاء أو نتائج مشاريع تجارية.</p>
+<div class="projects-grid">{PROJECT_CARDS}</div>
+<div class="note">بعض التطبيقات مرتبطة بأدوات أو إصدارات محددة؛ راجع صفحة كل نموذج قبل تنزيل الملفات أو تشغيل الأكواد.</div></div></section>'''
+open("projects.html","w").write(page("projects.html","المشروعات والنماذج التطبيقية",projects_body,"projects","أمثلة تطبيقية تعليمية في تحليل البيانات والأتمتة وPython، ببيانات تدريبية."))
 # صفحات الفيديوهات
 for i,v in enumerate(V):
     if v["vid"] in FIXED:
