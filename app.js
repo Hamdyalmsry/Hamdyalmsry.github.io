@@ -153,5 +153,21 @@
     location.reload();
   });
 
+  document.addEventListener('click', function (e) {
+    var preview = e.target.closest('.video-preview[data-video-id]');
+    if (!preview) return;
+    e.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.className = 'video-frame';
+    frame.title = preview.getAttribute('data-video-title') || 'فيديو';
+    frame.loading = 'lazy';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' +
+      encodeURIComponent(preview.getAttribute('data-video-id')) + '?autoplay=1';
+    preview.replaceWith(frame);
+  });
+
   paint();
 })();

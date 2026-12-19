@@ -103,7 +103,15 @@ def excerpt(v,n=140):
 def post_card(v,d=""):
     ex=E(excerpt(v))
     tag=(f'<span class="n">حلقة {v["ep"]}</span>' if v["kind"]=="ep" and v["ep"] else ('<span class="n">ريل</span>' if v["kind"]=="short" else '<span class="n">فيديو</span>'))
-    return f'<a class="ep" href="{d}{ppath(v)}"><div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div><h3>{E(v["title"])}</h3><span class="mut">{ex}</span></a>'
+    href=E(f'{d}{ppath(v)}')
+    title=E(v["title"])
+    vid=E(v["vid"])
+    return (f'<article class="ep video-card"><div class="video-card-media">'
+            f'<a class="video-preview" href="{href}" data-video-id="{vid}" data-video-title="{title}" aria-label="شغّل الفيديو: {title}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">'
+            f'<span class="play-icon" aria-hidden="true">▶</span></a></div><a class="video-card-body" href="{href}">'
+            f'<div class="row">{tag}<span class="mut">{fdate(v["published"])}</span></div>'
+            f'<h3>{title}</h3><span class="mut">{ex}</span></a></article>')
 PROJECTS=[
  {"type":"تحليل بيانات","title":"مراجعة تحليل مبيعات بمساعدة الذكاء الاصطناعي",
   "summary":"تنظيف ملف مبيعات تجريبي ومراجعة الأرقام يدويًا قبل الاعتماد على التقرير.",
@@ -136,7 +144,7 @@ if EXTRA:
 videos_body=f'''<section><div class="wrap"><h2>الفيديوهات والمقاطع</h2>
 <p class="lead">فيديوهات ومقاطع إضافية من القناة، منفصلة عن ترتيب حلقات الكورس.</p>
 <div class="grid">{"".join(post_card(v) for v in EXTRA) or '<p class="mut">مفيش فيديوهات إضافية حاليًا.</p>'}</div></div></section>'''
-open("videos.html","w").write(page("videos.html","الفيديوهات والمقاطع",videos_body,"videos","فيديوهات ومقاطع إضافية عن تحليل البيانات والأتمتة والذكاء الاصطناعي."))
+open("videos.html","w").write(page("videos.html","الفيديوهات والمقاطع",videos_body,"videos","فيديوهات ومقاطع إضافية عن تحليل البيانات والأتمتة والذكاء الاصطناعي.",js=True))
 projects_preview="".join(project_card(project,include_image=False) for project in PROJECTS[:3])
 HOME_CARDS=[post_card(v) for v in EPS]
 _have={v["vid"] for v in EPS}
@@ -154,7 +162,7 @@ home=f'''<div class="hero"><div class="wrap"><div><p class="by"><img class="avat
 <p style="margin-top:24px"><a class="btn o2" href="course.html">شوف كل الحلقات والمستويات</a></p>
 <div class="note">الصوت في الفيديوهات مولّد بالذكاء الاصطناعي، والأرقام في الأمثلة تجريبية (مش بيانات حقيقية). الموقع ده اتعمل بمساعدة الذكاء الاصطناعي.</div></div></section>
 <section><div class="wrap"><h2>نماذج تطبيقية</h2><p class="lead">أمثلة تعليمية من الدروس، ببيانات تدريبية وليست مشاريع عملاء.</p><div class="projects-grid">{projects_preview}</div><p style="margin-top:24px"><a class="btn o2" href="projects.html">استكشف كل النماذج</a></p></div></section>{shorts_html}'''
-open("index.html","w").write(page("index.html","كورس تحليل البيانات من الصفر",home,"home","كورس تحليل البيانات من الصفر مع أمثلة تطبيقية ومشروعات تعليمية في Excel وSQL وPower BI."))
+open("index.html","w").write(page("index.html","كورس تحليل البيانات من الصفر",home,"home","كورس تحليل البيانات من الصفر مع أمثلة تطبيقية ومشروعات تعليمية في Excel وSQL وPower BI.",js=True))
 projects_body=f'''<section><div class="wrap"><h2>مشروعات ونماذج تطبيقية</h2>
 <p class="lead">نماذج عملية من الدروس المنشورة في تحليل البيانات والأتمتة وPython. البيانات في الأمثلة تدريبية أو خيالية، وليست بيانات عملاء أو نتائج مشاريع تجارية.</p>
 <div class="projects-grid">{PROJECT_CARDS}</div>
