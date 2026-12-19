@@ -412,7 +412,7 @@
    "vid": "fphalnNBe2c",
    "title": "JOIN: ربط الجداول وتقارير بالأسماء (حلقة 15) | كورس تحليل البيانات من الصفر",
    "published": "2026-12-05T11:54:42+00:00",
-   "desc": "في حلقة 15 من كورس تحليل البيانات من الصفر: JOIN. المفاتيح الأساسية والأجنبية، وINNER JOIN و LEFT JOIN، والأسماء المستعارة، والعد والجمع بعد الربط، وأشهر أخطاء الربط، وتقرير كامل بالاسم والقيمة.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1LOgPDn47_R9mYcsrRhGW3I7VxcJGK-a2/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nالحلقة اللي بعدها: https://youtu.be/93BeQVNna_g\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #تعلم_البيانات #كورس_تحليل_البيانات",
+   "desc": "في حلقة 15 من كورس تحليل البيانات من الصفر: JOIN. المفاتيح الأساسية والأجنبية، وINNER JOIN و LEFT JOIN، والأسماء المستعارة، والعد والجمع بعد الربط، وأشهر أخطاء الربط، وتقرير كامل بالاسم والقيمة.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1LOgPDn47_R9mYcsrRhGW3I7VxcJGK-a2/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nسؤال للكومنتات: إيه أشهر خطأ في الربط بين جدولين وقعت فيه؟\n\nالحلقة اللي بعدها: https://youtu.be/93BeQVNna_g\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #تعلم_البيانات #كورس_تحليل_البيانات",
    "kind": "ep",
    "ep": 15
   },
@@ -420,7 +420,7 @@
    "vid": "_8AbOJfRQDg",
    "title": "GROUP BY: تجميع الصفوف وحساب الإجماليات (حلقة 14) | كورس تحليل البيانات من الصفر",
    "published": "2026-12-05T11:54:16+00:00",
-   "desc": "في حلقة 14 من كورس تحليل البيانات من الصفر: GROUP BY. تجميع الصفوف، وCOUNT و SUM و AVG و MIN و MAX، وقاعدة الأعمدة، والتجميع بأكتر من عمود، وHAVING والفرق بينه وبين WHERE، وأول ربط بسيط بين جدولين.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1m9Uq7vjKgjI_gmBgI6i6mh7ZzHEhuhrw/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nالحلقة اللي بعدها: https://youtu.be/fphalnNBe2c\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #تعلم_البيانات #كورس_تحليل_البيانات",
+   "desc": "في حلقة 14 من كورس تحليل البيانات من الصفر: GROUP BY. تجميع الصفوف، وCOUNT و SUM و AVG و MIN و MAX، وقاعدة الأعمدة، والتجميع بأكتر من عمود، وHAVING والفرق بينه وبين WHERE، وأول ربط بسيط بين جدولين.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1m9Uq7vjKgjI_gmBgI6i6mh7ZzHEhuhrw/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nسؤال للكومنتات: إيه الفرق بين WHERE وHAVING بكلامك إنت؟ جرّب تقوله في كومنت.\n\nالحلقة اللي بعدها: https://youtu.be/fphalnNBe2c\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #تعلم_البيانات #كورس_تحليل_البيانات",
    "kind": "ep",
    "ep": 14
   },
@@ -428,7 +428,7 @@
    "vid": "g6625liYFXc",
    "title": "أول استعلام SQL: SELECT و FROM خطوة بخطوة (حلقة 12) | كورس تحليل البيانات من الصفر",
    "published": "2026-12-05T11:53:11+00:00",
-   "desc": "في حلقة 12 من كورس تحليل البيانات من الصفر: أول استعلام SQL. SELECT و FROM، الأعمدة المحددة، تغيير اسم العمود بـ AS، الأعمدة المحسوبة، DISTINCT، ORDER BY، وTOP، وأخطاء شائعة في أول أسبوع.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1T4I96dmMrXip4TMRGuRLAazrnnBtQt9V/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nالحلقة اللي بعدها: https://youtu.be/HQDEt6H-frc\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #تعلم_البيانات #كورس_تحليل_البيانات",
+   "desc": "في حلقة 12 من كورس تحليل البيانات من الصفر: أول استعلام SQL. SELECT و FROM، الأعمدة المحددة، تغيير اسم العمود بـ AS، الأعمدة المحسوبة، DISTINCT، ORDER BY، وTOP، وأخطاء شائعة في أول أسبوع.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1T4I96dmMrXip4TMRGuRLAazrnnBtQt9V/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nسؤال للكومنتات: اكتب أول استعلام SQL كتبته بنفسك، وأنا أقولك لو فيه حاجة تتحسن.\n\nالحلقة اللي بعدها: https://youtu.be/HQDEt6H-frc\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #تعلم_البيانات #كورس_تحليل_البيانات",
    "kind": "ep",
    "ep": 12
   },
@@ -436,7 +436,7 @@
    "vid": "HQDEt6H-frc",
    "title": "فلترة الصفوف بـ WHERE: أرقام ونصوص وتواريخ (حلقة 13) | كورس تحليل البيانات من الصفر",
    "published": "2026-12-05T11:53:06+00:00",
-   "desc": "في حلقة 13 من كورس تحليل البيانات من الصفر: فلترة الصفوف بـ WHERE. الشروط الرقمية والنصية والتواريخ، AND و OR، BETWEEN، IN، LIKE، وفخ NULL، وأخطاء شائعة.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1vb-Q5T8MeAWmIeCkRqqP1DxQli3nIPdB/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nالحلقة اللي بعدها: https://youtu.be/_8AbOJfRQDg\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #تعلم_البيانات #كورس_تحليل_البيانات",
+   "desc": "في حلقة 13 من كورس تحليل البيانات من الصفر: فلترة الصفوف بـ WHERE. الشروط الرقمية والنصية والتواريخ، AND و OR، BETWEEN، IN، LIKE، وفخ NULL، وأخطاء شائعة.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1vb-Q5T8MeAWmIeCkRqqP1DxQli3nIPdB/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nسؤال للكومنتات: إيه أصعب شرط فلترة جربته؟ اكتبه وأنا أشرحه.\n\nالحلقة اللي بعدها: https://youtu.be/_8AbOJfRQDg\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #تعلم_البيانات #كورس_تحليل_البيانات",
    "kind": "ep",
    "ep": 13
   },
@@ -444,7 +444,7 @@
    "vid": "EoGZuTIGSLw",
    "title": "إيه هي قاعدة البيانات و SQL؟ (حلقة 11) | كورس تحليل البيانات من الصفر",
    "published": "2026-12-05T11:51:58+00:00",
-   "desc": "في حلقة 11 من كورس تحليل البيانات من الصفر: إيه هي قاعدة البيانات و SQL؟ جداول وصفوف وأعمدة، المفتاح الأساسي، العلاقات بين الجداول، وأنواع البيانات، وأول نظرة على شكل الاستعلام.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1Aw-n2yPXKrPl97ZRjZbfX46f5gjbiz6u/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nالحلقة اللي بعدها: https://youtu.be/g6625liYFXc\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #قواعد_البيانات #تعلم_البيانات #كورس_تحليل_البيانات",
+   "desc": "في حلقة 11 من كورس تحليل البيانات من الصفر: إيه هي قاعدة البيانات و SQL؟ جداول وصفوف وأعمدة، المفتاح الأساسي، العلاقات بين الجداول، وأنواع البيانات، وأول نظرة على شكل الاستعلام.\nملف قاعدة البيانات للتمرين: https://docs.google.com/spreadsheets/d/1Aw-n2yPXKrPl97ZRjZbfX46f5gjbiz6u/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nسؤال للكومنتات: إيه أول حاجة وقفت قدامك في شكل الجداول والعلاقات؟\n\nالحلقة اللي بعدها: https://youtu.be/g6625liYFXc\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #SQL #قواعد_البيانات #تعلم_البيانات #كورس_تحليل_البيانات",
    "kind": "ep",
    "ep": 11
   },
@@ -452,7 +452,7 @@
    "vid": "Clmmn4K1eDA",
    "title": "مشروع تطبيقي كامل في Excel: من ملف خايب لتقرير جاهز (حلقة 10) | كورس تحليل البيانات من الصفر",
    "published": "2026-12-05T11:51:09+00:00",
-   "desc": "في حلقة 10 من كورس تحليل البيانات من الصفر: مشروع تطبيقي كامل في Excel. من ملف فواتير فيه تكرار ومسافات وتاريخ كنص، لحد تقرير وداشبورد صفحة واحدة، في خمس خطوات.\nملف المشروع (نفس الفواتير التلاتين): https://docs.google.com/spreadsheets/d/1yrZWmVSM-aa357y2Ddr33rdFa4RvlhLK/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nالحلقة اللي بعدها: https://youtu.be/EoGZuTIGSLw\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #اكسل #Excel #مشروع_عملي #تعلم_البيانات #كورس_تحليل_البيانات",
+   "desc": "في حلقة 10 من كورس تحليل البيانات من الصفر: مشروع تطبيقي كامل في Excel. من ملف فواتير فيه تكرار ومسافات وتاريخ كنص، لحد تقرير وداشبورد صفحة واحدة، في خمس خطوات.\nملف المشروع (نفس الفواتير التلاتين): https://docs.google.com/spreadsheets/d/1yrZWmVSM-aa357y2Ddr33rdFa4RvlhLK/edit\nكل الأرقام في الفيديو تجريبية للتعلم فقط.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n\nسؤال للكومنتات: لو جربت تعمل المشروع ده على ملفك، إيه أول خطوة وقفت عندها؟\n\nالحلقة اللي بعدها: https://youtu.be/EoGZuTIGSLw\nالكورس كله بالترتيب: https://www.youtube.com/playlist?list=PLBkiHF9pgab0\nصفحة الكورس (اختبار كل مستوى + شهادة): https://hamdyalmsry.github.io/course.html\n#تحليل_البيانات #اكسل #Excel #مشروع_عملي #تعلم_البيانات #كورس_تحليل_البيانات",
    "kind": "ep",
    "ep": 10
   },
@@ -522,7 +522,7 @@
   },
   {
    "vid": "B1ooouw9N_U",
-   "title": "السيرة الذاتية وملف الأعمال لمحلل البيانات + أساسيات المقابلة (حلقة 26)",
+   "title": "السيرة الذاتية وملف الأعمال وأساسيات المقابلة (حلقة 26) | كورس تحليل البيانات من الصفر",
    "published": "2026-12-05T04:10:43-08:00",
    "desc": "في حلقة 26، وهي آخر حلقة في كورس تحليل البيانات من الصفر: إزاي تجهز نفسك للشغل. نتكلم عن السيرة الذاتية، وملف الأعمال، وأساسيات المقابلة، وخطة 30 يوم بعد الكورس.\nملف التمرين: https://docs.google.com/spreadsheets/d/1LhyZc8ZSdUBaJ-VDGbidyX3GQoGVL_af/edit\nمهم: الكورس ده بيديك أساس، ومفيش كورس أو شهادة بتضمن وظيفة. وكل الأرقام في الفيديو تجريبية للتعلم.\nتنبيه: الصوت في الفيديو ده مولّد بالذكاء الاصطناعي.\n\nموقعي: https://hamdyalmsry.github.io/\n#تحليل_البيانات #السيرة_الذاتية #مقابلات_عمل #كورس_تحليل_البيانات",
    "kind": "ep",
