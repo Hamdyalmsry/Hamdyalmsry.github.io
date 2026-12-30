@@ -1,6 +1,14 @@
 {
  "videos": [
   {
+   "vid": "TjSCY3B1Ai4",
+   "title": "دالة واحدة تكشف كل صف مكرر في ملف Excel (٣٠ ثانية)",
+   "published": "2026-12-29T21:31:59+00:00",
+   "desc": "ملف شكله نضيف وفيه صفوف مكررة؟ دالة واحدة تكشفهم كلهم، من غير ما تفتح صف صف.\nالشرح على LibreOffice Calc، والصوت مولَّد بالذكاء الاصطناعي.\n\nالفيديو الكامل (تنظيف البيانات في Excel — ٧ مشاكل في ملف واحد):\nhttps://youtu.be/LHd67B7T-9Q\n\nملف التدريب (نزّله وجرّب معايا):\nhttps://docs.google.com/spreadsheets/d/19iyRB5OrM4OjqiwMZXqBe1ofVRWY6NNg/edit\n\n#Excel #تنظيف_البيانات #تحليل_البيانات #اكسل #Shorts",
+   "kind": "short",
+   "ep": null
+  },
+  {
    "vid": "LHd67B7T-9Q",
    "title": "تنظيف البيانات في Excel — ٧ مشاكل مخبية في ملف شكله سليم (خطوة بخطوة)",
    "published": "2026-12-29T18:02:12+00:00",
