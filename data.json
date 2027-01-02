@@ -1,6 +1,14 @@
 {
  "videos": [
   {
+   "vid": "3as0wkYl064",
+   "title": "شوف فلوس مايكروسوفت بتكبر إزاي في ٤٠ ثانية | Tableau",
+   "published": "2027-01-02T11:05:25+00:00",
+   "desc": "التعليق الصوتي في الفيديو ده معمول بالذكاء الاصطناعي.\nقوايم مايكروسوفت الحقيقية من SEC، أربع سنين، على Tableau في داشبورد واحد. اللينك الحي: https://public.tableau.com/app/profile/hamdi.almsry/viz/MSFT-Financial-Statements-FY2025/Dashboard1\nالبيانات من SEC EDGAR (CIK 0000789019)، السنة المالية ٢٠٢٥.\n#Tableau #تحليل_بيانات #Excel #PowerBI",
+   "kind": "video",
+   "ep": null
+  },
+  {
    "vid": "TjSCY3B1Ai4",
    "title": "دالة واحدة تكشف كل صف مكرر في ملف Excel (٣٠ ثانية)",
    "published": "2026-12-29T21:31:59+00:00",
